@@ -1,0 +1,17 @@
+{
+  "name": "jan-aushadhi-cost-estimator",
+  "version": "1.2.0",
+  "description": "Vernacular Prescription-to-PMBJP Estimated Cost Calculator with Node.js server, Indian-accent TTS, typo-tolerant prescription matching, and Jan Aushadhi store map.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node -c server.js && node -c app/static/app.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "tesseract.js": "^7.0.0"
+  }
+}

@@ -1,0 +1,89 @@
+brand_name,generic_salt,strength,drug_code,note
+Dolo 650,Paracetamol,650 mg,1001,Paracetamol 650 mg
+Calpol 650,Paracetamol,650 mg,1001,Paracetamol 650 mg
+Crocin 650,Paracetamol,650 mg,1001,Paracetamol 650 mg
+Pacimol 650,Paracetamol,650 mg,1001,Paracetamol 650 mg
+Dolo 500,Paracetamol,500 mg,1002,Paracetamol 500 mg
+Crocin 500,Paracetamol,500 mg,1002,Paracetamol 500 mg
+Calpol 500,Paracetamol,500 mg,1002,Paracetamol 500 mg
+Metacin 500,Paracetamol,500 mg,1002,Paracetamol 500 mg
+Brufen 400,Ibuprofen,400 mg,1004,Ibuprofen 400 mg
+Ibugesic 400,Ibuprofen,400 mg,1004,Ibuprofen 400 mg
+Combiflam,Diclofenac Sodium + Paracetamol,50 mg + 325 mg,1005,Diclofenac + Paracetamol
+Voveran Plus,Diclofenac Sodium + Paracetamol,50 mg + 325 mg,1005,Diclofenac + Paracetamol
+Mox 500,Amoxicillin,500 mg,1006,Amoxicillin 500 mg
+Novamox 500,Amoxicillin,500 mg,1006,Amoxicillin 500 mg
+Amoxil 500,Amoxicillin,500 mg,1006,Amoxicillin 500 mg
+Augmentin 625,Amoxicillin + Clavulanic Acid,500 mg + 125 mg,1007,Co-amoxiclav 625
+Clavam 625,Amoxicillin + Clavulanic Acid,500 mg + 125 mg,1007,Co-amoxiclav 625
+Moxikind CV 625,Amoxicillin + Clavulanic Acid,500 mg + 125 mg,1007,Co-amoxiclav 625
+Megamentin 625,Amoxicillin + Clavulanic Acid,500 mg + 125 mg,1007,Co-amoxiclav 625
+Azithral 500,Azithromycin,500 mg,1008,Azithromycin 500 mg
+Azee 500,Azithromycin,500 mg,1008,Azithromycin 500 mg
+Zithromax 500,Azithromycin,500 mg,1008,Azithromycin 500 mg
+Azicip 500,Azithromycin,500 mg,1008,Azithromycin 500 mg
+Cetzine 10,Cetirizine,10 mg,1009,Cetirizine 10 mg
+Alerid 10,Cetirizine,10 mg,1009,Cetirizine 10 mg
+Okacet 10,Cetirizine,10 mg,1009,Cetirizine 10 mg
+Montair LC,Montelukast + Levocetirizine,10 mg + 5 mg,1010,Montelukast + Levocetirizine
+Montek LC,Montelukast + Levocetirizine,10 mg + 5 mg,1010,Montelukast + Levocetirizine
+Pan 40,Pantoprazole,40 mg,1011,Pantoprazole 40 mg
+Pantop 40,Pantoprazole,40 mg,1011,Pantoprazole 40 mg
+Pantocid 40,Pantoprazole,40 mg,1011,Pantoprazole 40 mg
+Pan-D,Pantoprazole + Domperidone,40 mg + 30 mg,1012,Pantoprazole + Domperidone SR
+Pantocid D,Pantoprazole + Domperidone,40 mg + 30 mg,1012,Pantoprazole + Domperidone SR
+Pantop D,Pantoprazole + Domperidone,40 mg + 30 mg,1012,Pantoprazole + Domperidone SR
+Omez 20,Omeprazole,20 mg,1013,Omeprazole 20 mg
+Ocid 20,Omeprazole,20 mg,1013,Omeprazole 20 mg
+Domstal 10,Domperidone,10 mg,1014,Domperidone 10 mg
+Vomistop 10,Domperidone,10 mg,1014,Domperidone 10 mg
+Razo 20,Rabeprazole + Domperidone,20 mg + 30 mg,1015,Rabeprazole + Domperidone SR
+Glycomet 500,Metformin,500 mg,1016,Metformin 500 mg
+Glucophage 500,Metformin,500 mg,1016,Metformin 500 mg
+Gluconorm 500,Metformin,500 mg,1016,Metformin 500 mg
+Glycomet SR 1000,Metformin SR,1000 mg,1017,Metformin SR 1000 mg
+Obimet SR 1000,Metformin SR,1000 mg,1017,Metformin SR 1000 mg
+Glycomet GP2,Glimepiride + Metformin,2 mg + 500 mg,1018,Glimepiride 2 mg + Metformin 500 mg
+Glimestar M2,Glimepiride + Metformin,2 mg + 500 mg,1018,Glimepiride 2 mg + Metformin 500 mg
+Amaryl M2,Glimepiride + Metformin,2 mg + 500 mg,1018,Glimepiride 2 mg + Metformin 500 mg
+Amaryl 1,Glimepiride,1 mg,1019,Glimepiride 1 mg
+Glimestar 1,Glimepiride,1 mg,1019,Glimepiride 1 mg
+Telma 40,Telmisartan,40 mg,1020,Telmisartan 40 mg
+Telsartan 40,Telmisartan,40 mg,1020,Telmisartan 40 mg
+Telmikind 40,Telmisartan,40 mg,1020,Telmisartan 40 mg
+Telma AM,Telmisartan + Amlodipine,40 mg + 5 mg,1021,Telmisartan + Amlodipine
+Telsartan AM,Telmisartan + Amlodipine,40 mg + 5 mg,1021,Telmisartan + Amlodipine
+Amlong 5,Amlodipine,5 mg,1022,Amlodipine 5 mg
+Stamlo 5,Amlodipine,5 mg,1022,Amlodipine 5 mg
+Amlopres 5,Amlodipine,5 mg,1022,Amlodipine 5 mg
+Losar 50,Losartan Potassium,50 mg,1023,Losartan 50 mg
+Repace 50,Losartan Potassium,50 mg,1023,Losartan 50 mg
+Cardace 5,Ramipril,5 mg,1024,Ramipril 5 mg
+Hopace 5,Ramipril,5 mg,1024,Ramipril 5 mg
+Met XL 50,Metoprolol Succinate ER,50 mg,1025,Metoprolol ER 50 mg
+Atorva 10,Atorvastatin,10 mg,1026,Atorvastatin 10 mg
+Storvas 10,Atorvastatin,10 mg,1026,Atorvastatin 10 mg
+Lipitor 10,Atorvastatin,10 mg,1026,Atorvastatin 10 mg
+Atorva 20,Atorvastatin,20 mg,1027,Atorvastatin 20 mg
+Storvas 20,Atorvastatin,20 mg,1027,Atorvastatin 20 mg
+Ecosprin 75,Aspirin,75 mg,1028,Aspirin 75 mg
+Clopilet 75,Clopidogrel,75 mg,1029,Clopidogrel 75 mg
+Deplatt 75,Clopidogrel,75 mg,1029,Clopidogrel 75 mg
+Shelcal 500,Calcium Carbonate + Vitamin D3,500 mg + 250 IU,1030,Calcium + Vitamin D3
+Gemcal 500,Calcium Carbonate + Vitamin D3,500 mg + 250 IU,1030,Calcium + Vitamin D3
+Autrin,Ferrous Ascorbate + Folic Acid,100 mg + 1.5 mg,1031,Iron + Folic Acid
+Orofer XT,Ferrous Ascorbate + Folic Acid,100 mg + 1.5 mg,1031,Iron + Folic Acid
+Thyronorm 50,Levothyroxine Sodium,50 mcg,1032,Levothyroxine 50 mcg
+Eltroxin 50,Levothyroxine Sodium,50 mcg,1032,Levothyroxine 50 mcg
+Electral,ORS Powder,,1033,Oral rehydration salts
+Asthalin Inhaler,Salbutamol,100 mcg,1035,Salbutamol inhaler
+Ventorlin Inhaler,Salbutamol,100 mcg,1035,Salbutamol inhaler
+Uprise D3 60K,Vitamin D3,60000 IU,1037,Vitamin D3 sachet
+Calcirol,Vitamin D3,60000 IU,1037,Vitamin D3 sachet
+Zentel 400,Albendazole,400 mg,1038,Albendazole 400 mg
+Albend 400,Albendazole,400 mg,1038,Albendazole 400 mg
+Cifran 500,Ciprofloxacin,500 mg,1039,Ciprofloxacin 500 mg
+Ciplox 500,Ciprofloxacin,500 mg,1039,Ciprofloxacin 500 mg
+Vomikind 4,Ondansetron,4 mg,1040,Ondansetron 4 mg
+Ondem 4,Ondansetron,4 mg,1040,Ondansetron 4 mg
+Emeset 4,Ondansetron,4 mg,1040,Ondansetron 4 mg

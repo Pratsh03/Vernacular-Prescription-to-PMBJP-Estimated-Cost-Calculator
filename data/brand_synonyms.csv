@@ -1,0 +1,460 @@
+brand_name,generic_salt,strength,drug_code,note,approx_private_unit_mrp
+Dolo 650,Paracetamol,650 mg,511,Paracetamol 650 mg,2.25
+Calpol 650,Paracetamol,650 mg,511,Paracetamol 650 mg,2.25
+Crocin 650,Paracetamol,650 mg,511,Paracetamol 650 mg,2.25
+Pacimol 650,Paracetamol,650 mg,511,Paracetamol 650 mg,2.25
+Dolo 500,Paracetamol,500 mg,23,Paracetamol 500 mg,1.30
+Crocin 500,Paracetamol,500 mg,23,Paracetamol 500 mg,1.30
+Calpol 500,Paracetamol,500 mg,23,Paracetamol 500 mg,1.30
+Metacin 500,Paracetamol,500 mg,23,Paracetamol 500 mg,1.30
+Brufen 400,Ibuprofen,400 mg,16,Ibuprofen 400 mg,2.20
+Ibugesic 400,Ibuprofen,400 mg,16,Ibuprofen 400 mg,2.20
+Combiflam,Diclofenac Sodium + Paracetamol,50 mg + 325 mg,21,Diclofenac + Paracetamol,3.00
+Voveran Plus,Diclofenac Sodium + Paracetamol,50 mg + 325 mg,21,Diclofenac + Paracetamol,3.00
+Augmentin 625,Amoxycillin + Potassium Clavulanate,500 mg + 125 mg,39,Amoxycillin + Clavulanate 625,22.30
+Clavam 625,Amoxycillin + Potassium Clavulanate,500 mg + 125 mg,39,Amoxycillin + Clavulanate 625,22.30
+Moxikind CV 625,Amoxycillin + Potassium Clavulanate,500 mg + 125 mg,39,Amoxycillin + Clavulanate 625,22.30
+Megamentin 625,Amoxycillin + Potassium Clavulanate,500 mg + 125 mg,39,Amoxycillin + Clavulanate 625,22.30
+Mox 500,Amoxycillin,500 mg,45,Amoxycillin 500 mg,8.50
+Novamox 500,Amoxycillin,500 mg,45,Amoxycillin 500 mg,8.50
+Amoxil 500,Amoxycillin,500 mg,45,Amoxycillin 500 mg,8.50
+Azithral 500,Azithromycin,500 mg,72,Azithromycin 500 mg,26.00
+Azee 500,Azithromycin,500 mg,72,Azithromycin 500 mg,26.00
+Azicip 500,Azithromycin,500 mg,72,Azithromycin 500 mg,26.00
+Zithromax 500,Azithromycin,500 mg,72,Azithromycin 500 mg,26.00
+Montair LC,Montelukast + Levocetirizine,10 mg + 5 mg,252,Montelukast + Levocetirizine,18.00
+Montek LC,Montelukast + Levocetirizine,10 mg + 5 mg,252,Montelukast + Levocetirizine,18.00
+Pantop 40,Pantoprazole,40 mg,212,Pantoprazole 40 mg,11.00
+Pan 40,Pantoprazole,40 mg,212,Pantoprazole 40 mg,11.00
+Pantocid 40,Pantoprazole,40 mg,212,Pantoprazole 40 mg,11.00
+Pan-D,Pantoprazole + Domperidone SR,40 mg + 30 mg,465,Pantoprazole + Domperidone SR,14.50
+Pantop D,Pantoprazole + Domperidone SR,40 mg + 30 mg,465,Pantoprazole + Domperidone SR,14.50
+Pantocid D,Pantoprazole + Domperidone SR,40 mg + 30 mg,465,Pantoprazole + Domperidone SR,14.50
+Omez 20,Omeprazole,20 mg,207,Omeprazole 20 mg,5.80
+Ocid 20,Omeprazole,20 mg,207,Omeprazole 20 mg,5.80
+Domstal 10,Domperidone,10 mg,186,Domperidone 10 mg,3.20
+Vomistop 10,Domperidone,10 mg,186,Domperidone 10 mg,3.20
+Razo 20,Rabeprazole + Domperidone SR,20 mg + 30 mg,214,Rabeprazole + Domperidone SR,14.00
+Glycomet 500,Metformin Hydrochloride,500 mg,145,Metformin 500 mg,2.40
+Gluconorm 500,Metformin Hydrochloride,500 mg,145,Metformin 500 mg,2.40
+Glucophage 500,Metformin Hydrochloride,500 mg,145,Metformin 500 mg,2.40
+Glycomet SR 1000,Metformin Hydrochloride SR,1000 mg,144,Metformin SR 1000 mg,4.80
+Obimet SR 1000,Metformin Hydrochloride SR,1000 mg,144,Metformin SR 1000 mg,4.80
+Glycomet GP2,Glimepiride + Metformin PR,2 mg + 500 mg,34,Glimepiride 2 mg + Metformin 500 mg,13.50
+Glimestar M2,Glimepiride + Metformin PR,2 mg + 500 mg,34,Glimepiride 2 mg + Metformin 500 mg,13.50
+Amaryl M2,Glimepiride + Metformin PR,2 mg + 500 mg,34,Glimepiride 2 mg + Metformin 500 mg,13.50
+Glimestar 1,Glimepiride,1 mg,137,Glimepiride 1 mg,4.20
+Amaryl 1,Glimepiride,1 mg,137,Glimepiride 1 mg,4.20
+Telma 40,Telmisartan,40 mg,300,Telmisartan 40 mg,15.00
+Telmikind 40,Telmisartan,40 mg,300,Telmisartan 40 mg,15.00
+Telsartan 40,Telmisartan,40 mg,300,Telmisartan 40 mg,15.00
+Telma AM,Telmisartan + Amlodipine,40 mg + 5 mg,417,Telmisartan 40 mg + Amlodipine 5 mg,18.50
+Telsartan AM,Telmisartan + Amlodipine,40 mg + 5 mg,417,Telmisartan 40 mg + Amlodipine 5 mg,18.50
+Amlong 5,Amlodipine,5 mg,264,Amlodipine 5 mg,4.00
+Amlopres 5,Amlodipine,5 mg,264,Amlodipine 5 mg,4.00
+Stamlo 5,Amlodipine,5 mg,264,Amlodipine 5 mg,4.00
+Losar 50,Losartan Potassium,50 mg,289,Losartan 50 mg,9.50
+Repace 50,Losartan Potassium,50 mg,289,Losartan 50 mg,9.50
+Cardace 5,Ramipril,5 mg,294,Ramipril 5 mg,11.00
+Hopace 5,Ramipril,5 mg,294,Ramipril 5 mg,11.00
+Met XL 50,Metoprolol Succinate ER,50 mg,291,Metoprolol Extended Release 50 mg,9.00
+Atorva 10,Atorvastatin,10 mg,266,Atorvastatin 10 mg,6.50
+Storvas 10,Atorvastatin,10 mg,266,Atorvastatin 10 mg,6.50
+Lipitor 10,Atorvastatin,10 mg,266,Atorvastatin 10 mg,6.50
+Atorva 20,Atorvastatin,20 mg,267,Atorvastatin 20 mg,14.00
+Storvas 20,Atorvastatin,20 mg,267,Atorvastatin 20 mg,14.00
+Ecosprin 75,Aspirin,75 mg,790,Aspirin 75 mg,0.50
+Clopilet 75,Clopidogrel,75 mg,269,Clopidogrel 75 mg,5.80
+Deplatt 75,Clopidogrel,75 mg,269,Clopidogrel 75 mg,5.80
+Shelcal 500,Calcium + Vitamin D3,500 mg + 250 IU,220,Calcium 500 mg + Vitamin D3 250 IU,9.50
+Gemcal 500,Calcium + Vitamin D3,500 mg + 250 IU,220,Calcium 500 mg + Vitamin D3 250 IU,9.50
+Zentel 400,Albendazole,400 mg,1236,Albendazole 400 mg,11.00
+Albend 400,Albendazole,400 mg,1236,Albendazole 400 mg,11.00
+Cifran 500,Ciprofloxacin,500 mg,86,Ciprofloxacin 500 mg,4.80
+Ciplox 500,Ciprofloxacin,500 mg,86,Ciprofloxacin 500 mg,4.80
+Emeset 4,Ondansetron,4 mg,209,Ondansetron 4 mg,5.50
+Ondem 4,Ondansetron,4 mg,209,Ondansetron 4 mg,5.50
+Vomikind 4,Ondansetron,4 mg,209,Ondansetron 4 mg,5.50
+Electral,Oral Rehydration Salts,21 g,312,Oral Rehydration Salts,22.00
+Autrin,Ferrous Ascorbate + Folic Acid,100 mg + 1.5 mg,1622,Ferrous Ascorbate + Folic Acid,15.00
+Orofer XT,Ferrous Ascorbate + Folic Acid,100 mg + 1.5 mg,1622,Ferrous Ascorbate + Folic Acid,15.00
+Thyronorm 50,Thyroxine Sodium,50 mcg,1221,Thyroxine Sodium 50 mcg,185.00
+Eltroxin 50,Thyroxine Sodium,50 mcg,1221,Thyroxine Sodium 50 mcg,185.00
+Calcirol,Cholecalciferol,60000 IU,585,Vitamin D3 60000 IU sachet,62.00
+Uprise D3 60K,Cholecalciferol,60000 IU,585,Vitamin D3 60000 IU sachet,62.00
+Asthalin Inhaler,Salbutamol,100 mcg,255,Salbutamol inhaler 100 mcg,0.85
+Ventorlin Inhaler,Salbutamol,100 mcg,255,Salbutamol inhaler 100 mcg,0.85
+Glycomet SR 500,Metformin Hydrochloride PR,500 mg,372,Metformin PR 500 mg,3.50
+Gluconorm SR 500,Metformin Hydrochloride PR,500 mg,372,Metformin PR 500 mg,3.50
+Cetapin XR 500,Metformin Hydrochloride PR,500 mg,372,Metformin PR 500 mg,3.50
+Obimet SR 500,Metformin Hydrochloride PR,500 mg,372,Metformin PR 500 mg,3.50
+Glycomet SR 850,Metformin Hydrochloride SR,850 mg,960,Metformin SR 850 mg,5.20
+Gluconorm SR 850,Metformin Hydrochloride SR,850 mg,960,Metformin SR 850 mg,5.20
+Gluconorm SR 1000,Metformin Hydrochloride SR,1000 mg,144,Metformin SR 1000 mg,4.80
+Cetapin XR 1000,Metformin Hydrochloride SR,1000 mg,144,Metformin SR 1000 mg,4.80
+Glimpid 1,Glimepiride,1 mg,137,Glimepiride 1 mg,4.20
+Glimestar 2,Glimepiride,2 mg,138,Glimepiride 2 mg,6.50
+Amaryl 2,Glimepiride,2 mg,138,Glimepiride 2 mg,6.50
+Glimpid 2,Glimepiride,2 mg,138,Glimepiride 2 mg,6.50
+Glimer 2,Glimepiride,2 mg,138,Glimepiride 2 mg,6.50
+Glycomet GP1,Glimepiride + Metformin PR,1 mg + 500 mg,904,Glimepiride 1 mg + Metformin 500 mg PR,9.50
+Glimestar M1,Glimepiride + Metformin PR,1 mg + 500 mg,904,Glimepiride 1 mg + Metformin 500 mg PR,9.50
+Amaryl M1,Glimepiride + Metformin PR,1 mg + 500 mg,904,Glimepiride 1 mg + Metformin 500 mg PR,9.50
+Gluconorm G1,Glimepiride + Metformin PR,1 mg + 500 mg,904,Glimepiride 1 mg + Metformin 500 mg PR,9.50
+Gluconorm G2,Glimepiride + Metformin PR,2 mg + 500 mg,34,Glimepiride 2 mg + Metformin 500 mg PR,13.50
+Glycomet GP 0.5,Glimepiride + Metformin PR,0.5 mg + 500 mg,1480,Glimepiride 0.5 mg + Metformin 500 mg PR,5.81
+Glimestar M1 Forte,Glimepiride + Metformin PR,1 mg + 1000 mg,1481,Glimepiride 1 mg + Metformin 1000 mg PR,9.44
+Glycomet GP2 Forte,Glimepiride + Metformin PR,2 mg + 1000 mg,767,Glimepiride 2 mg + Metformin 1000 mg PR,16.50
+Glimestar M2 Forte,Glimepiride + Metformin PR,2 mg + 1000 mg,767,Glimepiride 2 mg + Metformin 1000 mg PR,16.50
+Diamicron XR 60,Gliclazide ER,60 mg,368,Gliclazide ER 60 mg,14.52
+Glizid 80,Gliclazide,80 mg,136,Gliclazide 80 mg,7.92
+Reclide 80,Gliclazide,80 mg,136,Gliclazide 80 mg,7.92
+Glizid M,Gliclazide + Metformin,80 mg + 500 mg,1240,Gliclazide 80 mg + Metformin 500 mg,9.44
+Reclide M,Gliclazide + Metformin,80 mg + 500 mg,1240,Gliclazide 80 mg + Metformin 500 mg,9.44
+Diamicron XR Mex 500,Gliclazide MR + Metformin ER,60 mg + 500 mg,1645,Gliclazide 60 mg MR + Metformin 500 mg ER,9.00
+Tenepla 20,Teneligliptin,20 mg,1075,Teneligliptin 20 mg,11.50
+Tenlimac 20,Teneligliptin,20 mg,1075,Teneligliptin 20 mg,11.50
+Ziten 20,Teneligliptin,20 mg,1075,Teneligliptin 20 mg,11.50
+Tendia 20,Teneligliptin,20 mg,1075,Teneligliptin 20 mg,11.50
+Tenepla M 500,Teneligliptin + Metformin SR,20 mg + 500 mg,1129,Teneligliptin 20 mg + Metformin 500 mg SR,14.50
+Tenlimac M 500,Teneligliptin + Metformin SR,20 mg + 500 mg,1129,Teneligliptin 20 mg + Metformin 500 mg SR,14.50
+Tendia M 500,Teneligliptin + Metformin SR,20 mg + 500 mg,1129,Teneligliptin 20 mg + Metformin 500 mg SR,14.50
+Tenepla M 1000,Teneligliptin + Metformin SR,20 mg + 1000 mg,1130,Teneligliptin 20 mg + Metformin 1000 mg SR,13.20
+Galvus 50,Vildagliptin,50 mg,1461,Vildagliptin 50 mg,16.00
+Zomelis 50,Vildagliptin,50 mg,1461,Vildagliptin 50 mg,16.00
+Jalra 50,Vildagliptin,50 mg,1461,Vildagliptin 50 mg,16.00
+Vysov 50,Vildagliptin,50 mg,1461,Vildagliptin 50 mg,16.00
+Galvus Met 50/500,Vildagliptin + Metformin,50 mg + 500 mg,1462,Vildagliptin 50 mg + Metformin 500 mg,20.00
+Zomelis Met 50/500,Vildagliptin + Metformin,50 mg + 500 mg,1462,Vildagliptin 50 mg + Metformin 500 mg,20.00
+Jalra M 50/500,Vildagliptin + Metformin,50 mg + 500 mg,1462,Vildagliptin 50 mg + Metformin 500 mg,20.00
+Galvus Met 50/1000,Vildagliptin + Metformin,50 mg + 1000 mg,1463,Vildagliptin 50 mg + Metformin 1000 mg,7.70
+Jalra M 50/1000,Vildagliptin + Metformin,50 mg + 1000 mg,1463,Vildagliptin 50 mg + Metformin 1000 mg,7.70
+Januvia 100,Sitagliptin,100 mg,1803,Sitagliptin 100 mg,38.00
+Januvia 50,Sitagliptin,50 mg,1804,Sitagliptin 50 mg,14.19
+Istavel 100,Sitagliptin,100 mg,1803,Sitagliptin 100 mg,38.00
+Janumet 50/500,Sitagliptin + Metformin,50 mg + 500 mg,1802,Sitagliptin 50 mg + Metformin 500 mg,24.00
+Istamet 50/500,Sitagliptin + Metformin,50 mg + 500 mg,1802,Sitagliptin 50 mg + Metformin 500 mg,24.00
+Janumet 50/1000,Sitagliptin + Metformin,50 mg + 1000 mg,1801,Sitagliptin 50 mg + Metformin 1000 mg,19.80
+Istamet 50/1000,Sitagliptin + Metformin,50 mg + 1000 mg,1801,Sitagliptin 50 mg + Metformin 1000 mg,19.80
+Forxiga 10,Dapagliflozin,10 mg,1592,Dapagliflozin 10 mg,18.00
+Daparyl 10,Dapagliflozin,10 mg,1592,Dapagliflozin 10 mg,18.00
+Oxra 10,Dapagliflozin,10 mg,1592,Dapagliflozin 10 mg,18.00
+Udapa 10,Dapagliflozin,10 mg,1592,Dapagliflozin 10 mg,18.00
+Xigduo XR 10/500,Dapagliflozin + Metformin ER,10 mg + 500 mg,2100,Dapagliflozin 10 mg + Metformin 500 mg ER,16.83
+Oxramet 10/500,Dapagliflozin + Metformin ER,10 mg + 500 mg,2100,Dapagliflozin 10 mg + Metformin 500 mg ER,16.83
+Xigduo XR 10/1000,Dapagliflozin + Metformin ER,10 mg + 1000 mg,2099,Dapagliflozin 10 mg + Metformin 1000 mg ER,16.50
+Jardiance 10,Empagliflozin,10 mg,1609,Empagliflozin 10 mg,35.00
+Jardiance 25,Empagliflozin,25 mg,1610,Empagliflozin 25 mg,19.80
+Gibtulio 10,Empagliflozin,10 mg,1609,Empagliflozin 10 mg,35.00
+Gibtulio 25,Empagliflozin,25 mg,1610,Empagliflozin 25 mg,19.80
+Voglitor 0.2,Voglibose,0.2 mg,371,Voglibose 0.2 mg,3.99
+Voglitor 0.3,Voglibose,0.3 mg,367,Voglibose 0.3 mg,5.08
+Volibo 0.2,Voglibose,0.2 mg,371,Voglibose 0.2 mg,3.99
+Volibo 0.3,Voglibose,0.3 mg,367,Voglibose 0.3 mg,5.08
+Pioz 15,Pioglitazone,15 mg,1009,Pioglitazone 15 mg,2.91
+Pioz 30,Pioglitazone,30 mg,147,Pioglitazone 30 mg,4.36
+Lantus,Insulin Glargine,100 IU/ml,363,Insulin Glargine 100 IU/ml,650.00
+Basalog,Insulin Glargine,100 IU/ml,363,Insulin Glargine 100 IU/ml,650.00
+Human Mixtard 30/70,Biphasic Isophane Insulin 30/70,40 IU/ml,143,Insulin 30/70 40 IU/ml,180.00
+Telma 20,Telmisartan,20 mg,299,Telmisartan 20 mg,9.50
+Telmikind 20,Telmisartan,20 mg,299,Telmisartan 20 mg,9.50
+Tazloc 40,Telmisartan,40 mg,300,Telmisartan 40 mg,15.00
+Telvas 40,Telmisartan,40 mg,300,Telmisartan 40 mg,15.00
+Telma 80,Telmisartan,80 mg,1813,Telmisartan 80 mg,22.00
+Telmikind 80,Telmisartan,80 mg,1813,Telmisartan 80 mg,22.00
+Telmikind AM,Telmisartan + Amlodipine,40 mg + 5 mg,417,Telmisartan 40 mg + Amlodipine 5 mg,18.50
+Telvas AM,Telmisartan + Amlodipine,40 mg + 5 mg,417,Telmisartan 40 mg + Amlodipine 5 mg,18.50
+Telma H,Telmisartan + Hydrochlorothiazide,40 mg + 12.5 mg,298,Telmisartan 40 mg + HCTZ 12.5 mg,17.50
+Telmikind H,Telmisartan + Hydrochlorothiazide,40 mg + 12.5 mg,298,Telmisartan 40 mg + HCTZ 12.5 mg,17.50
+Telsartan H,Telmisartan + Hydrochlorothiazide,40 mg + 12.5 mg,298,Telmisartan 40 mg + HCTZ 12.5 mg,17.50
+Telma CT 40/12.5,Telmisartan + Chlorthalidone,40 mg + 12.5 mg,436,Telmisartan 40 mg + Chlorthalidone 12.5 mg,18.50
+Telma LN 40,Telmisartan + Cilnidipine,40 mg + 10 mg,1284,Telmisartan 40 mg + Cilnidipine 10 mg,19.00
+Telmikind LN,Telmisartan + Cilnidipine,40 mg + 10 mg,1284,Telmisartan 40 mg + Cilnidipine 10 mg,19.00
+Telma Trio,Telmisartan + Amlodipine + HCTZ,40 mg + 5 mg + 12.5 mg,1410,Telmisartan 40 mg + Amlodipine 5 mg + HCTZ 12.5 mg,6.90
+Amlokind 5,Amlodipine,5 mg,264,Amlodipine 5 mg,4.00
+Amlovas 5,Amlodipine,5 mg,264,Amlodipine 5 mg,4.00
+Amlong 2.5,Amlodipine,2.5 mg,2490,Amlodipine 2.5 mg,2.80
+Amlong 10,Amlodipine,10 mg,2050,Amlodipine 10 mg,7.00
+Amlopres 10,Amlodipine,10 mg,2050,Amlodipine 10 mg,7.00
+Amlovas AT,Amlodipine + Atenolol,5 mg + 50 mg,263,Amlodipine 5 mg + Atenolol 50 mg,2.31
+Amlokind AT,Amlodipine + Atenolol,5 mg + 50 mg,263,Amlodipine 5 mg + Atenolol 50 mg,2.31
+Amlopres AT,Amlodipine + Atenolol,5 mg + 50 mg,263,Amlodipine 5 mg + Atenolol 50 mg,2.31
+Losakind 50,Losartan Potassium,50 mg,289,Losartan 50 mg,9.50
+Losar 25,Losartan Potassium,25 mg,288,Losartan 25 mg,2.54
+Losar H,Losartan Potassium + HCTZ,50 mg + 12.5 mg,287,Losartan 50 mg + HCTZ 12.5 mg,12.00
+Repace H,Losartan Potassium + HCTZ,50 mg + 12.5 mg,287,Losartan 50 mg + HCTZ 12.5 mg,12.00
+Losakind H,Losartan Potassium + HCTZ,50 mg + 12.5 mg,287,Losartan 50 mg + HCTZ 12.5 mg,12.00
+Olmesar 20,Olmesartan Medoxomil,20 mg,992,Olmesartan 20 mg,5.61
+Olmetime 20,Olmesartan Medoxomil,20 mg,992,Olmesartan 20 mg,5.61
+Olmecip 20,Olmesartan Medoxomil,20 mg,992,Olmesartan 20 mg,5.61
+Olmesar 40,Olmesartan Medoxomil,40 mg,432,Olmesartan 40 mg,11.98
+Olmetime 40,Olmesartan Medoxomil,40 mg,432,Olmesartan 40 mg,11.98
+Olmesar H,Olmesartan + Hydrochlorothiazide,20 mg + 12.5 mg,1368,Olmesartan 20 mg + HCTZ 12.5 mg,8.91
+Olmesar AM,Olmesartan + Amlodipine,20 mg + 5 mg,445,Olmesartan 20 mg + Amlodipine 5 mg,8.25
+Cardace 2.5,Ramipril,2.5 mg,293,Ramipril 2.5 mg,7.50
+Hopace 2.5,Ramipril,2.5 mg,293,Ramipril 2.5 mg,7.50
+Ramistar 5,Ramipril,5 mg,294,Ramipril 5 mg,11.00
+Cardace 10,Ramipril,10 mg,2192,Ramipril 10 mg,6.60
+Cardace H 5,Ramipril + Hydrochlorothiazide,5 mg + 12.5 mg,431,Ramipril 5 mg + HCTZ 12.5 mg,4.20
+Envas 2.5,Enalapril,2.5 mg,2163,Enalapril 2.5 mg,2.16
+Envas 5,Enalapril,5 mg,275,Enalapril 5 mg,2.07
+Enam 5,Enalapril,5 mg,275,Enalapril 5 mg,2.07
+Cilacar 10,Cilnidipine,10 mg,1565,Cilnidipine 10 mg,5.45
+Cilny 10,Cilnidipine,10 mg,1565,Cilnidipine 10 mg,5.45
+Cilaheart 10,Cilnidipine,10 mg,1565,Cilnidipine 10 mg,5.45
+Cilacar 20,Cilnidipine,20 mg,837,Cilnidipine 20 mg,6.53
+Tenormin 50,Atenolol,50 mg,265,Atenolol 50 mg,1.99
+Aten 50,Atenolol,50 mg,265,Atenolol 50 mg,1.99
+Tenormin 25,Atenolol,25 mg,793,Atenolol 25 mg,1.94
+Inderal 40,Propranolol,40 mg,434,Propranolol 40 mg,2.18
+Ciplar 40,Propranolol,40 mg,434,Propranolol 40 mg,2.18
+Ciplar 10,Propranolol,10 mg,1026,Propranolol 10 mg,2.07
+Inderal 10,Propranolol,10 mg,1026,Propranolol 10 mg,2.07
+Nebicard 5,Nebivolol,5 mg,421,Nebivolol 5 mg,8.25
+Nebistar 5,Nebivolol,5 mg,421,Nebivolol 5 mg,8.25
+Nebicard 2.5,Nebivolol,2.5 mg,976,Nebivolol 2.5 mg,5.28
+Concor 5,Bisoprolol,5 mg,423,Bisoprolol 5 mg,4.95
+Bisoheart 5,Bisoprolol,5 mg,423,Bisoprolol 5 mg,4.95
+Concor 2.5,Bisoprolol,2.5 mg,1531,Bisoprolol 2.5 mg,3.63
+Aldactone 25,Spironolactone,25 mg,449,Spironolactone 25 mg,4.40
+Dytor 20,Torsemide,20 mg,457,Torsemide 20 mg,6.53
+Dytor 5,Torsemide,5 mg,1828,Torsemide 5 mg,2.20
+Lasilactone,Frusemide + Spironolactone,20 mg + 50 mg,899,Frusemide 20 mg + Spironolactone 50 mg,9.24
+CTD 12.5,Chlorthalidone,12.5 mg,832,Chlorthalidone 12.5 mg,4.72
+CTD 6.25,Chlorthalidone,6.25 mg,1283,Chlorthalidone 6.25 mg,3.30
+Metolar XR 50,Metoprolol ER,50 mg,291,Metoprolol Extended Release 50 mg,9.00
+Betaloc 50,Metoprolol ER,50 mg,291,Metoprolol Extended Release 50 mg,9.00
+Met XL 25,Metoprolol Succinate PR,25 mg,1708,Metoprolol Prolonged Release 25 mg,6.00
+Metolar XR 25,Metoprolol Succinate PR,25 mg,1708,Metoprolol Prolonged Release 25 mg,6.00
+Met XL 100,Metoprolol ER,100 mg,2440,Metoprolol Extended Release 100 mg,7.50
+Carca 3.125,Carvedilol,3.125 mg,424,Carvedilol 3.125 mg,2.54
+Cardivas 3.125,Carvedilol,3.125 mg,424,Carvedilol 3.125 mg,2.54
+Carca 6.25,Carvedilol,6.25 mg,821,Carvedilol 6.25 mg,2.54
+Cardivas 6.25,Carvedilol,6.25 mg,821,Carvedilol 6.25 mg,2.54
+Carca 12.5,Carvedilol,12.5 mg,2090,Carvedilol 12.5 mg,4.50
+Tonact 10,Atorvastatin,10 mg,266,Atorvastatin 10 mg,6.50
+Atorlip 10,Atorvastatin,10 mg,266,Atorvastatin 10 mg,6.50
+Tonact 20,Atorvastatin,20 mg,267,Atorvastatin 20 mg,14.00
+Atorlip 20,Atorvastatin,20 mg,267,Atorvastatin 20 mg,14.00
+Atorva 40,Atorvastatin,40 mg,456,Atorvastatin 40 mg,21.00
+Storvas 40,Atorvastatin,40 mg,456,Atorvastatin 40 mg,21.00
+Atorva 80,Atorvastatin,80 mg,2148,Atorvastatin 80 mg,10.50
+Rozavel 5,Rosuvastatin,5 mg,1044,Rosuvastatin 5 mg,4.36
+Rosuvas 5,Rosuvastatin,5 mg,1044,Rosuvastatin 5 mg,4.36
+Rozavel 10,Rosuvastatin,10 mg,759,Rosuvastatin 10 mg,13.50
+Rosuvas 10,Rosuvastatin,10 mg,759,Rosuvastatin 10 mg,13.50
+Crestor 10,Rosuvastatin,10 mg,759,Rosuvastatin 10 mg,13.50
+Rozucor 10,Rosuvastatin,10 mg,759,Rosuvastatin 10 mg,13.50
+Rozavel 20,Rosuvastatin,20 mg,418,Rosuvastatin 20 mg,24.00
+Rosuvas 20,Rosuvastatin,20 mg,418,Rosuvastatin 20 mg,24.00
+Rosuvas 40,Rosuvastatin,40 mg,1784,Rosuvastatin 40 mg,14.52
+Ecosprin 150,Aspirin,150 mg,5,Aspirin 150 mg,0.85
+Plavix 75,Clopidogrel,75 mg,269,Clopidogrel 75 mg,5.80
+Clopivas 75,Clopidogrel,75 mg,269,Clopidogrel 75 mg,5.80
+Clopilet A 75,Clopidogrel + Aspirin,75 mg + 75 mg,270,Clopidogrel 75 mg + Aspirin 75 mg,6.50
+Deplatt A 75,Clopidogrel + Aspirin,75 mg + 75 mg,270,Clopidogrel 75 mg + Aspirin 75 mg,6.50
+Clopivas AP 75,Clopidogrel + Aspirin,75 mg + 75 mg,270,Clopidogrel 75 mg + Aspirin 75 mg,6.50
+Ecosprin AV 75,Aspirin + Atorvastatin,75 mg + 10 mg,796,Aspirin 75 mg + Atorvastatin 10 mg,5.28
+Atorva Gold 10,Atorvastatin + Aspirin + Clopidogrel,10 mg + 75 mg + 75 mg,2072,Atorvastatin 10 mg + Aspirin 75 mg + Clopidogrel 75 mg,14.00
+Ecosprin Gold 10,Atorvastatin + Aspirin + Clopidogrel,10 mg + 75 mg + 75 mg,2072,Atorvastatin 10 mg + Aspirin 75 mg + Clopidogrel 75 mg,14.00
+Atorva Gold 20,Atorvastatin + Aspirin + Clopidogrel,20 mg + 75 mg + 75 mg,1517,Atorvastatin 20 mg + Aspirin 75 mg + Clopidogrel 75 mg,14.52
+Ecosprin Gold 20,Atorvastatin + Aspirin + Clopidogrel,20 mg + 75 mg + 75 mg,1517,Atorvastatin 20 mg + Aspirin 75 mg + Clopidogrel 75 mg,14.52
+Rozavel F,Rosuvastatin + Fenofibrate,10 mg + 160 mg,435,Rosuvastatin 10 mg + Fenofibrate 160 mg,11.25
+Tonact TG,Atorvastatin + Fenofibrate,10 mg + 160 mg,429,Atorvastatin 10 mg + Fenofibrate 160 mg,6.60
+Brilinta 90,Ticagrelor,90 mg,1819,Ticagrelor 90 mg,38.00
+Axcer 90,Ticagrelor,90 mg,1819,Ticagrelor 90 mg,38.00
+Eliquis 2.5,Apixaban,2.5 mg,2385,Apixaban 2.5 mg,6.00
+Eliquis 5,Apixaban,5 mg,2386,Apixaban 5 mg,10.50
+Xarelto 10,Rivaroxaban,10 mg,1780,Rivaroxaban 10 mg,21.00
+Xarelto 20,Rivaroxaban,20 mg,1781,Rivaroxaban 20 mg,32.14
+Vymada 50,Sacubitril + Valsartan,24 mg + 26 mg,1792,Sacubitril 24 mg + Valsartan 26 mg,21.60
+Vymada 100,Sacubitril + Valsartan,49 mg + 51 mg,1793,Sacubitril 49 mg + Valsartan 51 mg,42.00
+Sorbitrate 5,Isosorbide Dinitrate,5 mg,443,Isosorbide Dinitrate 5 mg,1.88
+Sorbitrate 10,Isosorbide Dinitrate,10 mg,283,Isosorbide Dinitrate 10 mg,1.89
+Imdur 30,Isosorbide Mononitrate SR,30 mg,433,Isosorbide Mononitrate SR 30 mg,7.00
+Flavedon MR,Trimetazidine MR,35 mg,1088,Trimetazidine MR 35 mg,7.26
+Ivabrad 5,Ivabradine,5 mg,1671,Ivabradine 5 mg,19.80
+Lanoxin 0.25,Digoxin,0.25 mg,428,Digoxin 0.25 mg,2.70
+Nikoran 5,Nicorandil,5 mg,1719,Nicorandil 5 mg,13.20
+Nikoran 10,Nicorandil,10 mg,1718,Nicorandil 10 mg,16.50
+Warf 5,Warfarin,5 mg,452,Warfarin 5 mg,5.40
+Thyronorm 12.5,Thyroxine Sodium,12.5 mcg,1850,Thyroxine Sodium 12.5 mcg,152.35
+Thyronorm 25,Thyroxine Sodium,25 mcg,1851,Thyroxine Sodium 25 mcg,155.00
+Eltroxin 25,Thyroxine Sodium,25 mcg,1851,Thyroxine Sodium 25 mcg,155.00
+Thyrox 25,Thyroxine Sodium,25 mcg,1851,Thyroxine Sodium 25 mcg,155.00
+Thyrox 50,Thyroxine Sodium,50 mcg,1221,Thyroxine Sodium 50 mcg,185.00
+Thyronorm 62.5,Thyroxine Sodium,62.5 mcg,2757,Thyroxine Sodium 62.5 mcg,135.95
+Thyronorm 75,Thyroxine Sodium,75 mcg,1852,Thyroxine Sodium 75 mcg,205.00
+Eltroxin 75,Thyroxine Sodium,75 mcg,1852,Thyroxine Sodium 75 mcg,205.00
+Thyrox 75,Thyroxine Sodium,75 mcg,1852,Thyroxine Sodium 75 mcg,205.00
+Thyronorm 100,Thyroxine Sodium,100 mcg,332,Thyroxine Sodium 100 mcg,1.80
+Eltroxin 100,Thyroxine Sodium,100 mcg,332,Thyroxine Sodium 100 mcg,1.80
+Thyrox 100,Thyroxine Sodium,100 mcg,332,Thyroxine Sodium 100 mcg,1.80
+Thyronorm 125,Thyroxine Sodium,125 mcg,1853,Thyroxine Sodium 125 mcg,230.00
+Thyronorm 150,Thyroxine Sodium,150 mcg,2480,Thyroxine Sodium 150 mcg,234.38
+Neomercazole 5,Carbimazole,5 mg,507,Carbimazole 5 mg,3.63
+Neomercazole 10,Carbimazole,10 mg,505,Carbimazole 10 mg,2.54
+Pantop 20,Pantoprazole,20 mg,2038,Pantoprazole 20 mg,7.50
+Pantodac 40,Pantoprazole,40 mg,212,Pantoprazole 40 mg,11.00
+Nupenta 40,Pantoprazole,40 mg,212,Pantoprazole 40 mg,11.00
+Pantosec 40,Pantoprazole,40 mg,212,Pantoprazole 40 mg,11.00
+Pantodac DSR,Pantoprazole + Domperidone SR,40 mg + 30 mg,465,Pantoprazole 40 mg + Domperidone 30 mg SR,14.50
+Pantosec D,Pantoprazole + Domperidone SR,40 mg + 30 mg,465,Pantoprazole 40 mg + Domperidone 30 mg SR,14.50
+Nupenta D,Pantoprazole + Domperidone SR,40 mg + 30 mg,465,Pantoprazole 40 mg + Domperidone 30 mg SR,14.50
+Pan-L,Pantoprazole + Levosulpiride SR,40 mg + 75 mg,473,Pantoprazole 40 mg + Levosulpiride 75 mg SR,22.00
+Pantocid L,Pantoprazole + Levosulpiride SR,40 mg + 75 mg,473,Pantoprazole 40 mg + Levosulpiride 75 mg SR,22.00
+Pantop L,Pantoprazole + Levosulpiride SR,40 mg + 75 mg,473,Pantoprazole 40 mg + Levosulpiride 75 mg SR,22.00
+Pan IT,Pantoprazole + Itopride SR,40 mg + 150 mg,685,Pantoprazole 40 mg + Itopride 150 mg SR,15.00
+Omez D,Omeprazole + Domperidone,20 mg + 10 mg,206,Omeprazole 20 mg + Domperidone 10 mg,7.50
+Ocid D,Omeprazole + Domperidone,20 mg + 10 mg,206,Omeprazole 20 mg + Domperidone 10 mg,7.50
+Rabicip 20,Rabeprazole,20 mg,215,Rabeprazole 20 mg,9.50
+Happi 20,Rabeprazole,20 mg,215,Rabeprazole 20 mg,9.50
+Veloz 20,Rabeprazole,20 mg,215,Rabeprazole 20 mg,9.50
+Rablet 20,Rabeprazole,20 mg,215,Rabeprazole 20 mg,9.50
+Razo-D,Rabeprazole + Domperidone SR,20 mg + 30 mg,214,Rabeprazole 20 mg + Domperidone 30 mg SR,14.00
+Rabicip D,Rabeprazole + Domperidone SR,20 mg + 30 mg,214,Rabeprazole 20 mg + Domperidone 30 mg SR,14.00
+Veloz D,Rabeprazole + Domperidone SR,20 mg + 30 mg,214,Rabeprazole 20 mg + Domperidone 30 mg SR,14.00
+Happi D,Rabeprazole + Domperidone SR,20 mg + 30 mg,214,Rabeprazole 20 mg + Domperidone 30 mg SR,14.00
+Rablet D,Rabeprazole + Domperidone SR,20 mg + 30 mg,214,Rabeprazole 20 mg + Domperidone 30 mg SR,14.00
+Razo L,Rabeprazole + Levosulpiride SR,20 mg + 75 mg,482,Rabeprazole 20 mg + Levosulpiride 75 mg SR,11.88
+Veloz L,Rabeprazole + Levosulpiride SR,20 mg + 75 mg,482,Rabeprazole 20 mg + Levosulpiride 75 mg SR,11.88
+Nexpro 40,Esomeprazole,40 mg,484,Esomeprazole 40 mg,12.50
+Sompraz 40,Esomeprazole,40 mg,484,Esomeprazole 40 mg,12.50
+Esomac 40,Esomeprazole,40 mg,484,Esomeprazole 40 mg,12.50
+Nexpro 20,Esomeprazole,20 mg,2037,Esomeprazole 20 mg,3.00
+Sompraz 20,Esomeprazole,20 mg,2037,Esomeprazole 20 mg,3.00
+Nexpro RD 40,Esomeprazole + Domperidone SR,40 mg + 30 mg,472,Esomeprazole 40 mg + Domperidone 30 mg SR,16.00
+Sompraz D 40,Esomeprazole + Domperidone SR,40 mg + 30 mg,472,Esomeprazole 40 mg + Domperidone 30 mg SR,16.00
+Nexpro L,Esomeprazole + Levosulpiride SR,40 mg + 75 mg,480,Esomeprazole 40 mg + Levosulpiride 75 mg SR,21.78
+Rantac 150,Ranitidine,150 mg,217,Ranitidine 150 mg,2.12
+Zinetac 150,Ranitidine,150 mg,217,Ranitidine 150 mg,2.12
+Aciloc 150,Ranitidine,150 mg,217,Ranitidine 150 mg,2.12
+Aciloc 300,Ranitidine,300 mg,218,Ranitidine 300 mg,4.29
+Famocid 20,Famotidine,20 mg,191,Famotidine 20 mg,1.70
+Famocid 40,Famotidine,40 mg,192,Famotidine 40 mg,1.86
+Perinorm 10,Metoclopramide,10 mg,199,Metoclopramide 10 mg,2.40
+Meftal Spas,Dicyclomine + Mefenamic Acid,10 mg + 250 mg,467,Dicyclomine 10 mg + Mefenamic Acid 250 mg,4.36
+Cyclopam,Paracetamol + Dicyclomine,325 mg + 20 mg,184,Paracetamol 325 mg + Dicyclomine 20 mg,2.40
+Drotin 40,Drotaverine,40 mg,879,Drotaverine 40 mg,2.40
+Drotin 80,Drotaverine,80 mg,1607,Drotaverine 80 mg,4.40
+Drotin M,Drotaverine + Mefenamic Acid,80 mg + 250 mg,878,Drotaverine 80 mg + Mefenamic Acid 250 mg,6.00
+Udiliv 300,Ursodeoxycholic Acid,300 mg,466,Ursodeoxycholic Acid 300 mg,56.53
+Ursocol 300,Ursodeoxycholic Acid,300 mg,466,Ursodeoxycholic Acid 300 mg,56.53
+Duphalac,Lactulose,10 g/15 ml,197,Lactulose solution 10 g/15 ml,142.50
+Looz,Lactulose,10 g/15 ml,197,Lactulose solution 10 g/15 ml,142.50
+Dulcolax,Bisacodyl,5 mg,180,Bisacodyl 5 mg,2.12
+Normaxin,Clidinium + Chlordiazepoxide + Dicyclomine,2.5 mg + 5 mg + 10 mg,1571,Clidinium + Chlordiazepoxide + Dicyclomine,4.20
+P 650,Paracetamol,650 mg,511,Paracetamol 650 mg,2.25
+Febrex 500,Paracetamol,500 mg,23,Paracetamol 500 mg,1.30
+Pacimol 500,Paracetamol,500 mg,23,Paracetamol 500 mg,1.30
+Calpol 125 Syrup,Paracetamol Suspension,125 mg/5 ml,22,Paracetamol syrup 125 mg/5 ml,36.34
+Calpol 250 Syrup,Paracetamol Suspension,250 mg/5 ml,712,Paracetamol syrup 250 mg/5 ml,49.23
+Crocin Baby Drops,Paracetamol Drops,100 mg/ml,1743,Paracetamol drops 100 mg/ml,38.41
+Sinarest,Paracetamol + Phenylephrine + Chlorpheniramine,500 mg + 10 mg + 2 mg,1753,Paracetamol 500 mg + Phenylephrine 10 mg + CPM 2 mg,4.20
+Wikoryl,Paracetamol + Phenylephrine + Chlorpheniramine,500 mg + 10 mg + 2 mg,1753,Paracetamol 500 mg + Phenylephrine 10 mg + CPM 2 mg,4.20
+Cheston Cold,Cetirizine + Phenylephrine + Paracetamol,5 mg + 10 mg + 325 mg,603,Cetirizine 5 mg + Phenylephrine 10 mg + Paracetamol 325 mg,5.61
+Zerodol P,Aceclofenac + Paracetamol,100 mg + 325 mg,1,Aceclofenac 100 mg + Paracetamol 325 mg,6.50
+Hifenac P,Aceclofenac + Paracetamol,100 mg + 325 mg,1,Aceclofenac 100 mg + Paracetamol 325 mg,6.50
+Aceclo Plus,Aceclofenac + Paracetamol,100 mg + 325 mg,1,Aceclofenac 100 mg + Paracetamol 325 mg,6.50
+Dolowin Plus,Aceclofenac + Paracetamol,100 mg + 325 mg,1,Aceclofenac 100 mg + Paracetamol 325 mg,6.50
+Zerodol 100,Aceclofenac,100 mg,2,Aceclofenac 100 mg,5.20
+Hifenac 100,Aceclofenac,100 mg,2,Aceclofenac 100 mg,5.20
+Zerodol SP,Aceclofenac + Paracetamol + Serratiopeptidase,100 mg + 325 mg + 15 mg,512,Aceclofenac 100 mg + Paracetamol 325 mg + Serratiopeptidase 15 mg,11.50
+Hifenac S,Aceclofenac + Paracetamol + Serratiopeptidase,100 mg + 325 mg + 15 mg,512,Aceclofenac 100 mg + Paracetamol 325 mg + Serratiopeptidase 15 mg,11.50
+Signoflam,Aceclofenac + Paracetamol + Serratiopeptidase,100 mg + 325 mg + 15 mg,512,Aceclofenac 100 mg + Paracetamol 325 mg + Serratiopeptidase 15 mg,11.50
+Zerodol TH 4,Thiocolchicoside + Aceclofenac,4 mg + 100 mg,517,Thiocolchicoside 4 mg + Aceclofenac 100 mg,22.00
+Hifenac TH,Thiocolchicoside + Aceclofenac,4 mg + 100 mg,517,Thiocolchicoside 4 mg + Aceclofenac 100 mg,22.00
+Mobizox,Chlorzoxazone + Diclofenac + Paracetamol,500 mg + 50 mg + 325 mg,6,Chlorzoxazone 500 mg + Diclofenac 50 mg + Paracetamol 325 mg,21.00
+Voveran 50,Diclofenac Sodium,50 mg,11,Diclofenac 50 mg,4.50
+Voveran SR 100,Diclofenac Sodium PR,100 mg,9,Diclofenac SR 100 mg,9.50
+Voveran Emulgel,Diclofenac Gel,1.16%,7,Diclofenac gel 1.16%,8.50
+Volini Gel,Diclofenac + Linseed Oil + Methyl Salicylate + Menthol,1.16%,525,Diclofenac pain relief gel,61.88
+Volini Spray,Diclofenac + Linseed Oil + Methyl Salicylate + Menthol,1.16%,648,Diclofenac pain relief spray,141.80
+Ibugesic Plus,Ibuprofen + Paracetamol,400 mg + 325 mg,14,Ibuprofen 400 mg + Paracetamol 325 mg,2.80
+Brufen 200,Ibuprofen,200 mg,15,Ibuprofen 200 mg,1.10
+Nucoxia 90,Etoricoxib,90 mg,13,Etoricoxib 90 mg,16.00
+Etoshine 90,Etoricoxib,90 mg,13,Etoricoxib 90 mg,16.00
+Retoz 90,Etoricoxib,90 mg,13,Etoricoxib 90 mg,16.00
+Nucoxia 120,Etoricoxib,120 mg,12,Etoricoxib 120 mg,19.00
+Etoshine 120,Etoricoxib,120 mg,12,Etoricoxib 120 mg,19.00
+Nicip 100,Nimesulide,100 mg,20,Nimesulide 100 mg,5.50
+Nimulid 100,Nimesulide,100 mg,20,Nimesulide 100 mg,5.50
+Nicip Plus,Nimesulide + Paracetamol,100 mg + 325 mg,19,Nimesulide 100 mg + Paracetamol 325 mg,9.50
+Sumo,Nimesulide + Paracetamol,100 mg + 325 mg,19,Nimesulide 100 mg + Paracetamol 325 mg,9.50
+Naprosyn 500,Naproxen,500 mg,523,Naproxen 500 mg,9.60
+Naprosyn 250,Naproxen,250 mg,1359,Naproxen 250 mg,5.06
+Meftal 500,Mefenamic Acid,500 mg,1167,Mefenamic Acid 500 mg,5.61
+Meftal 250,Mefenamic Acid,250 mg,1166,Mefenamic Acid 250 mg,3.00
+Meftal Forte,Mefenamic Acid + Paracetamol,500 mg + 325 mg,650,Mefenamic Acid 500 mg + Paracetamol 325 mg,5.61
+Ultracet,Paracetamol + Tramadol,325 mg + 37.5 mg,510,Paracetamol 325 mg + Tramadol 37.5 mg,4.36
+Dolonex DT,Piroxicam Dispersible,20 mg,708,Piroxicam 20 mg DT,6.30
+Ketorol DT,Ketorolac Dispersible,10 mg,2061,Ketorolac 10 mg DT,3.00
+Chymoral Forte,Chymotrypsin + Trypsin,100000 AU,514,Chymotrypsin + Trypsin 100K AU,8.25
+Mox 250,Amoxycillin,250 mg,44,Amoxycillin 250 mg,4.50
+Novamox 250,Amoxycillin,250 mg,44,Amoxycillin 250 mg,4.50
+Almox 500,Amoxycillin,500 mg,45,Amoxycillin 500 mg,8.50
+Moxclav 625,Amoxycillin + Potassium Clavulanate,500 mg + 125 mg,39,Amoxycillin + Clavulanate 625,22.30
+Advent 625,Amoxycillin + Potassium Clavulanate,500 mg + 125 mg,39,Amoxycillin + Clavulanate 625,22.30
+Augmentin 375,Amoxycillin + Potassium Clavulanate,250 mg + 125 mg,401,Amoxycillin + Clavulanate 375,16.00
+Clavam 375,Amoxycillin + Potassium Clavulanate,250 mg + 125 mg,401,Amoxycillin + Clavulanate 375,16.00
+Augmentin 1000 Duo,Amoxycillin + Potassium Clavulanate,875 mg + 125 mg,402,Amoxycillin + Clavulanate 1000,32.00
+Clavam 1000,Amoxycillin + Potassium Clavulanate,875 mg + 125 mg,402,Amoxycillin + Clavulanate 1000,32.00
+Augmentin Duo Syrup,Amoxycillin + Potassium Clavulanate,200 mg + 28.5 mg/5 ml,36,Amoxycillin + Clavulanate oral suspension,67.00
+Clavam Dry Syrup,Amoxycillin + Potassium Clavulanate,200 mg + 28.5 mg/5 ml,36,Amoxycillin + Clavulanate oral suspension,67.00
+Azithral 250,Azithromycin,250 mg,18,Azithromycin 250 mg,14.00
+Azee 250,Azithromycin,250 mg,18,Azithromycin 250 mg,14.00
+Azicip 250,Azithromycin,250 mg,18,Azithromycin 250 mg,14.00
+Azithral 200 Liquid,Azithromycin Suspension,200 mg/5 ml,1521,Azithromycin oral suspension 200 mg,55.00
+Azee 200 Syrup,Azithromycin Suspension,200 mg/5 ml,1521,Azithromycin oral suspension 200 mg,55.00
+Taxim O 200,Cefixime,200 mg,55,Cefixime 200 mg,11.00
+Zifi 200,Cefixime,200 mg,55,Cefixime 200 mg,11.00
+Mahacef 200,Cefixime,200 mg,55,Cefixime 200 mg,11.00
+Cefix 200,Cefixime,200 mg,55,Cefixime 200 mg,11.00
+Taxim O 100,Cefixime,100 mg,54,Cefixime 100 mg,7.50
+Zifi 100,Cefixime,100 mg,54,Cefixime 100 mg,7.50
+Zifi 50 Dry Syrup,Cefixime Oral Suspension,50 mg/5 ml,53,Cefixime oral suspension 50 mg/5 ml,52.00
+Mahacef Plus,Cefixime + Ofloxacin,200 mg + 200 mg,381,Cefixime 200 mg + Ofloxacin 200 mg,16.70
+Taxim OF,Cefixime + Ofloxacin,200 mg + 200 mg,381,Cefixime 200 mg + Ofloxacin 200 mg,16.70
+Zifi O,Cefixime + Ofloxacin,200 mg + 200 mg,381,Cefixime 200 mg + Ofloxacin 200 mg,16.70
+Cepodem 200,Cefpodoxime Proxetil,200 mg,66,Cefpodoxime 200 mg,24.00
+Monocef O 200,Cefpodoxime Proxetil,200 mg,66,Cefpodoxime 200 mg,24.00
+Gudcef 200,Cefpodoxime Proxetil,200 mg,66,Cefpodoxime 200 mg,24.00
+Cepodem 100,Cefpodoxime Proxetil,100 mg,65,Cefpodoxime 100 mg DT,13.50
+Monocef O 100,Cefpodoxime Proxetil,100 mg,65,Cefpodoxime 100 mg DT,13.50
+Cepodem XP 325,Cefpodoxime + Potassium Clavulanate,200 mg + 125 mg,383,Cefpodoxime 200 mg + Clavulanate 125 mg,39.60
+Gudcef CV,Cefpodoxime + Potassium Clavulanate,200 mg + 125 mg,383,Cefpodoxime 200 mg + Clavulanate 125 mg,39.60
+Ceftum 500,Cefuroxime Axetil,500 mg,79,Cefuroxime 500 mg,45.00
+Altacef 500,Cefuroxime Axetil,500 mg,79,Cefuroxime 500 mg,45.00
+Zinnat 500,Cefuroxime Axetil,500 mg,79,Cefuroxime 500 mg,45.00
+Ceftum 250,Cefuroxime Axetil,250 mg,78,Cefuroxime 250 mg,25.00
+Altacef 250,Cefuroxime Axetil,250 mg,78,Cefuroxime 250 mg,25.00
+Ciplox 250,Ciprofloxacin,250 mg,85,Ciprofloxacin 250 mg,2.80
+Cifran 250,Ciprofloxacin,250 mg,85,Ciprofloxacin 250 mg,2.80
+Zanocin 200,Ofloxacin,200 mg,101,Ofloxacin 200 mg,6.50
+Oflox 200,Ofloxacin,200 mg,101,Ofloxacin 200 mg,6.50
+Zenflox 200,Ofloxacin,200 mg,101,Ofloxacin 200 mg,6.50
+Oflox 400,Ofloxacin,400 mg,102,Ofloxacin 400 mg,11.55
+O2,Ofloxacin + Ornidazole,200 mg + 500 mg,100,Ofloxacin 200 mg + Ornidazole 500 mg,13.50
+Zenflox OZ,Ofloxacin + Ornidazole,200 mg + 500 mg,100,Ofloxacin 200 mg + Ornidazole 500 mg,13.50
+Ornof,Ofloxacin + Ornidazole,200 mg + 500 mg,100,Ofloxacin 200 mg + Ornidazole 500 mg,13.50
+Levoflox 500,Levofloxacin,500 mg,96,Levofloxacin 500 mg,10.50
+Loxof 500,Levofloxacin,500 mg,96,Levofloxacin 500 mg,10.50
+Glevo 500,Levofloxacin,500 mg,96,Levofloxacin 500 mg,10.50
+Norflox 400,Norfloxacin,400 mg,99,Norfloxacin 400 mg,6.30
+Norflox TZ,Norfloxacin + Tinidazole,400 mg + 600 mg,98,Norfloxacin 400 mg + Tinidazole 600 mg,13.20
+Flagyl 400,Metronidazole,400 mg,202,Metronidazole 400 mg,2.50
+Metrogyl 400,Metronidazole,400 mg,202,Metronidazole 400 mg,2.50
+Flagyl 200,Metronidazole,200 mg,201,Metronidazole 200 mg,1.94
+Doxicip 100,Doxycycline,100 mg,92,Doxycycline 100 mg,5.08
+Doxy 100,Doxycycline,100 mg,92,Doxycycline 100 mg,5.08
+Biodoxi 100,Doxycycline,100 mg,92,Doxycycline 100 mg,5.08
+Dalacin C 300,Clindamycin,300 mg,377,Clindamycin 300 mg,27.00
+Lizolid 600,Linezolid,600 mg,382,Linezolid 600 mg,49.50
+Linospan 600,Linezolid,600 mg,382,Linezolid 600 mg,49.50
+Niftas 100,Nitrofurantoin,100 mg,987,Nitrofurantoin 100 mg,5.81
+Nitrobact 100,Nitrofurantoin,100 mg,987,Nitrofurantoin 100 mg,5.81
+Rifagut 400,Rifaximin,400 mg,481,Rifaximin 400 mg,42.90
+Rifagut 550,Rifaximin,550 mg,1952,Rifaximin 550 mg,51.00
+Phexin 500,Cephalexin,500 mg,82,Cephalexin 500 mg,15.00
+Sporidex 500,Cephalexin,500 mg,82,Cephalexin 500 mg,15.00
+Claribid 500,Clarithromycin,500 mg,380,Clarithromycin 500 mg,54.00
