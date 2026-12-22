@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+import logging
 import math
 import re
 import urllib.parse
 import urllib.request
+
+logger = logging.getLogger(__name__)
 
 USER_AGENT = "JanAushadhiCostEstimator/1.2 (educational-tool)"
 JAN_AUSHADHI_RE = re.compile(
@@ -24,17 +27,20 @@ def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     return round(2 * r * math.atan2(math.sqrt(a), math.sqrt(1 - a)), 2)
 
 
-def _fetch_json(url: str, data: bytes | None = None, timeout: int = 10) -> dict | list:
-    req = urllib.request.Request(
-        url,
-        data=data,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/json",
-        },
-    )
+def _fetch_json(url: str, data: bytes | None = None, timeout: int = 12) -> dict | list:
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json",
+    }
+    if data is not None:
+        headers["Content-Type"] = "application/x-www-form-urlencoded"
+
+    req = urllib.request.Request(url, data=data, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        raw = resp.read().decode("utf-8", errors="replace").strip()
+        if not raw:
+            raise ValueError("Empty response from map server")
+        return json.loads(raw)
 
 
 def geocode_india(query: str) -> dict | None:
@@ -94,20 +100,22 @@ def find_nearby_stores(lat: float, lon: float, radius_m: int = 8000, limit: int 
     payload = urllib.parse.urlencode({"data": overpass_query}).encode("utf-8")
     for endpoint in overpass_endpoints:
         try:
-            res = _fetch_json(endpoint, data=payload, timeout=7)
+            res = _fetch_json(endpoint, data=payload, timeout=12)
             if isinstance(res, dict):
                 elements = res.get("elements", [])
                 break
         except Exception as exc:
             last_exc = exc
+            logger.warning("Overpass lookup failed for %s: %s", endpoint, exc)
 
     if elements is None:
+        logger.warning("All Overpass endpoints failed: %s", last_exc)
         return {
             "lat": lat,
             "lon": lon,
             "stores": [],
             "fallback": True,
-            "reason": f"Live map directory temporarily unavailable ({last_exc}). Use the Google Maps link below.",
+            "reason": "Live map directory is busy right now. Use the Google Maps link below.",
             "google_maps_url": gmaps_search,
         }
 
@@ -141,28 +149,3 @@ def find_nearby_stores(lat: float, lon: float, radius_m: int = 8000, limit: int 
             str(tags.get(k) or "") for k in ("name", "operator", "brand", "description")
         )
         is_jan_aushadhi = bool(JAN_AUSHADHI_RE.search(combined_text))
-        dist = haversine_km(lat, lon, s_lat, s_lon)
-
-        stores.append(
-            {
-                "name": name,
-                "lat": s_lat,
-                "lon": s_lon,
-                "distance_km": dist,
-                "address": address or "Address not listed on OpenStreetMap",
-                "phone": tags.get("phone") or tags.get("contact:phone") or "",
-                "opening_hours": tags.get("opening_hours") or "",
-                "is_jan_aushadhi": is_jan_aushadhi,
-                "category": "Jan Aushadhi / Generic Store" if is_jan_aushadhi else "Pharmacy / Medical Store",
-                "directions_url": f"https://www.google.com/maps/dir/?api=1&destination={s_lat:.6f},{s_lon:.6f}",
-            }
-        )
-
-    stores.sort(key=lambda s: (0 if s["is_jan_aushadhi"] else 1, s["distance_km"], s["name"]))
-    return {
-        "lat": lat,
-        "lon": lon,
-        "stores": stores[:limit],
-        "fallback": False,
-        "google_maps_url": gmaps_search,
-    }
