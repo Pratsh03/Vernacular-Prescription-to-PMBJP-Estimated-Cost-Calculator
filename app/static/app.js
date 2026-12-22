@@ -1885,11 +1885,124 @@
     );
   }
 
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const r = 6371.0;
+    const toRad = (d) => (d * Math.PI) / 180;
+    const p1 = toRad(lat1);
+    const p2 = toRad(lat2);
+    const dp = toRad(lat2 - lat1);
+    const dl = toRad(lon2 - lon1);
+    const a =
+      Math.sin(dp / 2) ** 2 +
+      Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+    return Math.round(2 * r * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 100) / 100;
+  }
+
   async function fetchNearbyStores(lat, lon) {
     const statusEl = $("#mapStatus");
+    const radiusM = 8000;
+    const gmapsUrl = `https://www.google.com/maps/search/Jan+Aushadhi+Kendra/@${Number(lat).toFixed(6)},${Number(lon).toFixed(6)},14z`;
+    const janAushadhiRe = /(?:jan\s*aushadhi|janaushadhi|pmbjp|bppi|pradhan\s*mantri|generic\s*med)/i;
+
     setStatus(statusEl, "Searching for nearby Jan Aushadhi Kendras and pharmacies…");
+
+    const overpassQuery =
+      `[out:json][timeout:10];(` +
+      `node["amenity"="pharmacy"](around:${radiusM},${lat},${lon});` +
+      `way["amenity"="pharmacy"](around:${radiusM},${lat},${lon});` +
+      `node["shop"="chemist"](around:${radiusM},${lat},${lon});` +
+      `node["name"~"jan aushadhi|janaushadhi|pmbjp|generic",i](around:${radiusM},${lat},${lon});` +
+      `);out center 50;`;
+
+    const endpoints = [
+      "https://overpass-api.de/api/interpreter",
+      "https://overpass.kumi.systems/api/interpreter",
+    ];
+
+    // 1. Try Overpass directly from the browser (avoids Render IPv6/network blocks)
+    for (const endpoint of endpoints) {
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Accept: "application/json",
+          },
+          body: new URLSearchParams({ data: overpassQuery }),
+        });
+        if (!res.ok) continue;
+
+        const raw = await res.text();
+        if (!raw.trim()) continue;
+        const json = JSON.parse(raw);
+        const elements = Array.isArray(json.elements) ? json.elements : [];
+
+        const seen = new Set();
+        const stores = [];
+        for (const el of elements) {
+          const tags = el.tags || {};
+          const center = el.center || {};
+          const sLat = el.lat != null ? Number(el.lat) : center.lat != null ? Number(center.lat) : null;
+          const sLon = el.lon != null ? Number(el.lon) : center.lon != null ? Number(center.lon) : null;
+          if (sLat == null || sLon == null || Number.isNaN(sLat) || Number.isNaN(sLon)) continue;
+
+          const name = String(tags.name || tags.operator || tags.brand || "Medical Store / Pharmacy").trim();
+          const dedupeKey = `${name.toLowerCase()}:${sLat.toFixed(4)}:${sLon.toFixed(4)}`;
+          if (seen.has(dedupeKey)) continue;
+          seen.add(dedupeKey);
+
+          const addrParts = [
+            tags["addr:housename"],
+            tags["addr:street"],
+            tags["addr:suburb"] || tags["addr:neighbourhood"],
+            tags["addr:city"] || tags["addr:town"],
+            tags["addr:postcode"],
+          ].filter((p) => p && String(p).trim());
+
+          const combinedText = [tags.name, tags.operator, tags.brand, tags.description]
+            .map((v) => String(v || ""))
+            .join(" ");
+          const isJanAushadhi = janAushadhiRe.test(combinedText);
+
+          stores.push({
+            name,
+            lat: sLat,
+            lon: sLon,
+            distance_km: haversineKm(Number(lat), Number(lon), sLat, sLon),
+            address: addrParts.length ? addrParts.join(", ") : "Address not listed on OpenStreetMap",
+            phone: tags.phone || tags["contact:phone"] || "",
+            opening_hours: tags.opening_hours || "",
+            is_jan_aushadhi: isJanAushadhi,
+            category: isJanAushadhi ? "Jan Aushadhi / Generic Store" : "Pharmacy / Medical Store",
+            directions_url: `https://www.google.com/maps/dir/?api=1&destination=${sLat.toFixed(6)},${sLon.toFixed(6)}`,
+          });
+        }
+
+        stores.sort(
+          (a, b) =>
+            (a.is_jan_aushadhi ? 0 : 1) - (b.is_jan_aushadhi ? 0 : 1) ||
+            a.distance_km - b.distance_km ||
+            a.name.localeCompare(b.name),
+        );
+
+        renderStoreResults({
+          lat: Number(lat),
+          lon: Number(lon),
+          stores: stores.slice(0, 25),
+          fallback: false,
+          google_maps_url: gmapsUrl,
+        });
+        return;
+      } catch {
+        // Try next Overpass mirror
+      }
+    }
+
+    // 2. Fallback to your backend endpoint if browser Overpass is unreachable
     try {
-      const res = await fetch(`/api/stores/nearby?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&radius=8000`);
+      const res = await fetch(
+        `/api/stores/nearby?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&radius=${radiusM}`,
+      );
       const data = await res.json();
       renderStoreResults(data);
     } catch {
