@@ -257,7 +257,7 @@
     setStep(1);
     initIcons();
     loadHealth();
-    loadCurrentUser();
+    if (typeof loadCurrentUser === "function") loadCurrentUser();
     if ("speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
       window.speechSynthesis.addEventListener?.("voiceschanged", () => {
@@ -1896,6 +1896,94 @@
       Math.sin(dp / 2) ** 2 +
       Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
     return Math.round(2 * r * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 100) / 100;
+  }
+function renderStoreResults(data) {
+    const statusEl = $("#mapStatus");
+    const listEl = $("#storeList") || $("#mapStoreList");
+    const lat = Number(data?.lat);
+    const lon = Number(data?.lon);
+    const stores = Array.isArray(data?.stores) ? data.stores : [];
+    const gmapsUrl =
+      data?.google_maps_url ||
+      (!Number.isNaN(lat) && !Number.isNaN(lon)
+        ? `https://www.google.com/maps/search/Jan+Aushadhi+Kendra/@${lat},${lon},13z`
+        : "https://www.google.com/maps/search/Jan+Aushadhi+Kendra+near+me");
+
+    if (typeof window.L !== "undefined" && !Number.isNaN(lat) && !Number.isNaN(lon)) {
+      const mapEl = $("#storeMap") || $("#map");
+      if (mapEl) {
+        if (!state.storeMap) {
+          state.storeMap = window.L.map(mapEl).setView([lat, lon], 13);
+          window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: "&copy; OpenStreetMap contributors",
+          }).addTo(state.storeMap);
+        } else {
+          state.storeMap.setView([lat, lon], 13);
+        }
+        if (state.storeLayer) {
+          state.storeLayer.clearLayers();
+        } else {
+          state.storeLayer = window.L.layerGroup().addTo(state.storeMap);
+        }
+        window.L.circleMarker([lat, lon], {
+          radius: 7,
+          color: "#2563eb",
+          fillColor: "#3b82f6",
+          fillOpacity: 0.9,
+        })
+          .bindPopup("Search location")
+          .addTo(state.storeLayer);
+
+        stores.forEach((s) => {
+          const sLat = Number(s.lat);
+          const sLon = Number(s.lon);
+          if (Number.isNaN(sLat) || Number.isNaN(sLon)) return;
+          window.L.marker([sLat, sLon])
+            .bindPopup(`<strong>${escapeHtml(s.name || "Pharmacy")}</strong>`)
+            .addTo(state.storeLayer);
+        });
+        setTimeout(() => state.storeMap?.invalidateSize?.(), 150);
+      }
+    }
+
+    if (stores.length === 0) {
+      setStatus(
+        statusEl,
+        data?.reason || "Live map directory is busy right now. Use the Google Maps link below.",
+        true,
+      );
+      if (listEl) {
+        listEl.innerHTML = `
+          <div class="store-card fallback">
+            <h3>Open Google Maps for Jan Aushadhi Kendras</h3>
+            <p>Google Maps has the most complete directory of PMBJP Jan Aushadhi stores in India.</p>
+            <a class="btn primary" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">Open Google Maps</a>
+          </div>
+        `;
+      }
+      return;
+    }
+
+    setStatus(statusEl, `Found ${stores.length} nearby store${stores.length === 1 ? "" : "s"}.`);
+    if (listEl) {
+      listEl.innerHTML = stores
+        .map((s) => {
+          const dist = s.distance_km != null ? `${Number(s.distance_km).toFixed(1)} km away` : "";
+          const dirUrl =
+            !Number.isNaN(Number(s.lat)) && !Number.isNaN(Number(s.lon))
+              ? `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`
+              : gmapsUrl;
+          return `
+            <div class="store-card">
+              <h3>${escapeHtml(s.name || "Pharmacy")}</h3>
+              ${s.address ? `<p>${escapeHtml(s.address)}</p>` : ""}
+              ${dist ? `<p class="muted">${dist}</p>` : ""}
+              <a href="${dirUrl}" target="_blank" rel="noopener noreferrer">Directions</a>
+            </div>
+          `;
+        })
+        .join("");
+    }
   }
 
   async function fetchNearbyStores(lat, lon) {
