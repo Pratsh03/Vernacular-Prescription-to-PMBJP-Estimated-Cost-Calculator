@@ -2010,7 +2010,7 @@
     }
   }
 
-  async function searchStoresByArea() {
+ async function searchStoresByArea() {
     const q = ($("#mapSearchInput")?.value || "").trim();
     const statusEl = $("#mapStatus");
     if (!q) {
@@ -2018,139 +2018,44 @@
       return;
     }
     setStatus(statusEl, `Searching near “${q}”…`);
+
+    // 1. Geocode directly from the browser via OpenStreetMap Nominatim
+    try {
+      const url =
+        `https://nominatim.openstreetmap.org/search?` +
+        new URLSearchParams({
+          q,
+          format: "json",
+          countrycodes: "in",
+          limit: "1",
+        });
+      const res = await fetch(url, {
+        headers: { Accept: "application/json" },
+      });
+      if (res.ok) {
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0) {
+          const lat = Number(rows[0].lat);
+          const lon = Number(rows[0].lon);
+          if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
+            await fetchNearbyStores(lat, lon);
+            return;
+          }
+        }
+        setStatus(statusEl, `Could not find “${q}” in India. Try a city name or 6-digit PIN code.`, true);
+        return;
+      }
+    } catch {
+      // Fall back to backend if Nominatim is unreachable
+    }
+
+    // 2. Fallback to backend search
     try {
       const res = await fetch(`/api/stores/search?q=${encodeURIComponent(q)}&radius=8000`);
       const data = await res.json();
-      if (!res.ok) {
-        setStatus(statusEl, data.detail || "Area search failed.", true);
-        return;
-      }
       renderStoreResults(data);
     } catch {
-      setStatus(statusEl, "Could not search this area. Try Open in Google Maps.", true);
-    }
-  }
-
-  function renderStoreResults(data) {
-    const statusEl = $("#mapStatus");
-    const listEl = $("#storeList");
-    const gLink = $("#mapGoogleLink");
-    if (gLink && data.google_maps_url) {
-      gLink.href = data.google_maps_url;
-    }
-
-    const stores = data.stores || [];
-    if (data.lat != null && data.lon != null) {
-      renderLeafletMap(data.lat, data.lon, stores);
-    }
-
-    if (data.fallback && data.reason) {
-      setStatus(statusEl, data.reason, true);
-    } else if (!stores.length) {
-      const where = data.location_label ? ` near ${data.location_label}` : "";
-      setStatus(
-        statusEl,
-        `No tagged stores found on OpenStreetMap${where}. Click "Open in Google Maps" for full results.`,
-      );
-    } else {
-      const jaCount = stores.filter((s) => s.is_jan_aushadhi).length;
-      const where = data.location_label ? ` near ${data.location_label}` : "";
-      setStatus(
-        statusEl,
-        `Found ${stores.length} store(s)${where} (${jaCount} Jan Aushadhi Kendra${jaCount === 1 ? "" : "s"}).`,
-      );
-    }
-
-    if (!stores.length) {
-      listEl.innerHTML = `
-        <div class="store-item">
-          <strong>Open Google Maps for Jan Aushadhi Kendras</strong>
-          <p class="store-item__addr">Google Maps has the most complete directory of PMBJP Jan Aushadhi stores in India.</p>
-          <div class="store-item__actions">
-            <a class="btn btn-primary btn-sm" href="${esc(data.google_maps_url || "https://www.google.com/maps/search/Jan+Aushadhi+Kendra+near+me")}"
-               target="_blank" rel="noopener noreferrer">Open Google Maps</a>
-          </div>
-        </div>`;
-      return;
-    }
-
-    listEl.innerHTML = stores.map((s) => `
-      <article class="store-item${s.is_jan_aushadhi ? " store-item--pmbjp" : ""}">
-        <div class="store-item__top">
-          <strong>${esc(s.name)}</strong>
-          <span class="store-item__dist mono">${esc(s.distance_km)} km</span>
-        </div>
-        <span class="store-item__badge">${esc(s.category)}</span>
-        <p class="store-item__addr">${esc(s.address)}</p>
-        ${s.phone ? `<p class="tiny">Phone: ${esc(s.phone)}</p>` : ""}
-        <div class="store-item__actions">
-          <a class="btn btn-secondary btn-sm" href="${esc(s.directions_url)}"
-             target="_blank" rel="noopener noreferrer">Directions</a>
-        </div>
-      </article>`).join("");
-  }
-
-  function renderLeafletMap(lat, lon, stores) {
-    const canvas = $("#storeMapCanvas");
-    if (!canvas || !window.L) return;
-    if (!state.leafletMap) {
-      state.leafletMap = window.L.map(canvas).setView([lat, lon], 13);
-      window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors",
-      }).addTo(state.leafletMap);
-      state.leafletLayer = window.L.layerGroup().addTo(state.leafletMap);
-    } else {
-      state.leafletMap.setView([lat, lon], 13);
-      state.leafletLayer.clearLayers();
-    }
-
-    window.L.circleMarker([lat, lon], {
-      radius: 8,
-      color: "#1d4ed8",
-      fillColor: "#3b82f6",
-      fillOpacity: 0.9,
-      weight: 2,
-    })
-      .bindPopup("<strong>Your search center</strong>")
-      .addTo(state.leafletLayer);
-
-    const bounds = [[lat, lon]];
-    stores.forEach((s) => {
-      bounds.push([s.lat, s.lon]);
-      const marker = window.L.circleMarker([s.lat, s.lon], {
-        radius: s.is_jan_aushadhi ? 9 : 7,
-        color: s.is_jan_aushadhi ? "#065f46" : "#334155",
-        fillColor: s.is_jan_aushadhi ? "#10b981" : "#64748b",
-        fillOpacity: 0.9,
-        weight: 2,
-      });
-      marker.bindPopup(
-        `<strong>${esc(s.name)}</strong><br/>${esc(s.category)} (${esc(s.distance_km)} km)<br/>` +
-        `<a href="${esc(s.directions_url)}" target="_blank" rel="noopener noreferrer">Get Directions</a>`,
-      );
-      marker.addTo(state.leafletLayer);
-    });
-
-    if (bounds.length > 1) {
-      state.leafletMap.fitBounds(bounds, { padding: [28, 28], maxZoom: 15 });
-    }
-    setTimeout(() => state.leafletMap?.invalidateSize(), 100);
-  }
-
-  /* ---------------------------------------------- Auth & Saved Prescriptions */
-  async function loadCurrentUser() {
-    try {
-      const res = await fetch("/api/auth/me");
-      if (!res.ok) return;
-      const data = await res.json();
-      state.user = data.user || null;
-      state.googleConfigured = Boolean(data.google_configured);
-      state.firebaseConfig = data.firebase_config || null;
-      initFirebaseIfConfigured();
-      renderAuthHeader();
-    } catch {
-      /* ignore */
+      setStatus(statusEl, "Could not search that area. Use Open in Google Maps above.", true);
     }
   }
 
