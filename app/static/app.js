@@ -2018,7 +2018,78 @@
       `node["amenity"="pharmacy"](around:${radiusM},${lat},${lon});` +
       `way["amenity"="pharmacy"](around:${radiusM},${lat},${lon});` +
       `node["shop"="chemist"](around:${radiusM},${lat},${lon});` +
-      `);out center 50;`;
+      `);out center 150;`;
+
+    const fetchNominatimStores = async (query, delta = 0.08) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
+      try {
+        const viewbox = `${(Number(lon) - delta).toFixed(4)},${(Number(lat) + delta).toFixed(4)},${(Number(lon) + delta).toFixed(4)},${(Number(lat) - delta).toFixed(4)}`;
+        const nomUrl =
+          `https://nominatim.openstreetmap.org/search?` +
+          new URLSearchParams({
+            q: query,
+            format: "json",
+            countrycodes: "in",
+            bounded: "1",
+            viewbox,
+            limit: "20",
+          });
+        const res = await fetch(nomUrl, {
+          headers: { Accept: "application/json" },
+          signal: controller.signal,
+        });
+        if (!res.ok) return [];
+        const rows = await res.json().catch(() => null);
+        if (!Array.isArray(rows)) return [];
+        return rows
+          .map((r) => {
+            const sLat = Number(r.lat);
+            const sLon = Number(r.lon);
+            if (Number.isNaN(sLat) || Number.isNaN(sLon)) return null;
+            const rawName = String(r.name || r.display_name?.split(",")[0] || "Pharmacy").trim();
+            const isJanAushadhi = janAushadhiRe.test(String(r.display_name || rawName)) || /jan\s*aushadhi/i.test(query);
+            return {
+              name: rawName,
+              lat: sLat,
+              lon: sLon,
+              distance_km: haversineKm(Number(lat), Number(lon), sLat, sLon),
+              address: String(r.display_name || "Address not listed on OpenStreetMap"),
+              is_jan_aushadhi: isJanAushadhi,
+              category: isJanAushadhi ? "Jan Aushadhi / Generic Store" : "Pharmacy / Medical Store",
+              directions_url: `https://www.google.com/maps/dir/?api=1&destination=${sLat.toFixed(6)},${sLon.toFixed(6)}`,
+            };
+          })
+          .filter(Boolean);
+      } catch {
+        return [];
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    const mergeAndSortStores = (lists) => {
+      const seen = new Set();
+      const merged = [];
+      for (const list of lists) {
+        for (const s of list) {
+          const key = `${String(s.name || "").toLowerCase()}:${Number(s.lat).toFixed(4)}:${Number(s.lon).toFixed(4)}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          merged.push(s);
+        }
+      }
+      merged.sort(
+        (a, b) =>
+          (a.is_jan_aushadhi ? 0 : 1) - (b.is_jan_aushadhi ? 0 : 1) ||
+          a.distance_km - b.distance_km ||
+          a.name.localeCompare(b.name),
+      );
+      return merged.slice(0, 30);
+    };
+
+    // Kick off Nominatim "jan aushadhi" lookup in parallel so Kendras appear even if Overpass caps at 150 pharmacies
+    const janAushadhiPromise = fetchNominatimStores("jan aushadhi", 0.09);
 
     const endpoints = [
       "https://overpass-api.de/api/interpreter",
@@ -2089,17 +2160,13 @@
           });
         }
 
-        stores.sort(
-          (a, b) =>
-            (a.is_jan_aushadhi ? 0 : 1) - (b.is_jan_aushadhi ? 0 : 1) ||
-            a.distance_km - b.distance_km ||
-            a.name.localeCompare(b.name),
-        );
+        const janStores = await janAushadhiPromise;
+        const mergedStores = mergeAndSortStores([janStores, stores]);
 
         renderStoreResults({
           lat: Number(lat),
           lon: Number(lon),
-          stores: stores.slice(0, 25),
+          stores: mergedStores,
           fallback: false,
           google_maps_url: gmapsUrl,
         });
@@ -2113,57 +2180,20 @@
 
     // 2. Fallback to Nominatim bounded search if all Overpass mirrors are busy
     try {
-      const delta = 0.06;
-      const viewbox = `${(Number(lon) - delta).toFixed(4)},${(Number(lat) + delta).toFixed(4)},${(Number(lon) + delta).toFixed(4)},${(Number(lat) - delta).toFixed(4)}`;
-      const nomUrl =
-        `https://nominatim.openstreetmap.org/search?` +
-        new URLSearchParams({
-          q: "pharmacy",
-          format: "json",
-          countrycodes: "in",
-          bounded: "1",
-          viewbox,
-          limit: "20",
+      const [janStores, pharmacyStores] = await Promise.all([
+        janAushadhiPromise,
+        fetchNominatimStores("pharmacy", 0.06),
+      ]);
+      const mergedStores = mergeAndSortStores([janStores, pharmacyStores]);
+      if (mergedStores.length > 0) {
+        renderStoreResults({
+          lat: Number(lat),
+          lon: Number(lon),
+          stores: mergedStores,
+          fallback: false,
+          google_maps_url: gmapsUrl,
         });
-      const res = await fetch(nomUrl, { headers: { Accept: "application/json" } });
-      if (res.ok) {
-        const rows = await res.json().catch(() => null);
-        if (Array.isArray(rows) && rows.length > 0) {
-          const stores = rows
-            .map((r) => {
-              const sLat = Number(r.lat);
-              const sLon = Number(r.lon);
-              if (Number.isNaN(sLat) || Number.isNaN(sLon)) return null;
-              const rawName = String(r.name || r.display_name?.split(",")[0] || "Pharmacy").trim();
-              const isJanAushadhi = janAushadhiRe.test(String(r.display_name || rawName));
-              return {
-                name: rawName,
-                lat: sLat,
-                lon: sLon,
-                distance_km: haversineKm(Number(lat), Number(lon), sLat, sLon),
-                address: String(r.display_name || "Address not listed on OpenStreetMap"),
-                is_jan_aushadhi: isJanAushadhi,
-                category: isJanAushadhi ? "Jan Aushadhi / Generic Store" : "Pharmacy / Medical Store",
-                directions_url: `https://www.google.com/maps/dir/?api=1&destination=${sLat.toFixed(6)},${sLon.toFixed(6)}`,
-              };
-            })
-            .filter(Boolean)
-            .sort(
-              (a, b) =>
-                (a.is_jan_aushadhi ? 0 : 1) - (b.is_jan_aushadhi ? 0 : 1) ||
-                a.distance_km - b.distance_km,
-            );
-          if (stores.length > 0) {
-            renderStoreResults({
-              lat: Number(lat),
-              lon: Number(lon),
-              stores: stores.slice(0, 25),
-              fallback: false,
-              google_maps_url: gmapsUrl,
-            });
-            return;
-          }
-        }
+        return;
       }
     } catch {
       // Fall back to backend endpoint
