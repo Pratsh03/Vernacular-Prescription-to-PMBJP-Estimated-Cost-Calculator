@@ -1897,33 +1897,37 @@
       Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
     return Math.round(2 * r * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 100) / 100;
   }
-function renderStoreResults(data) {
+  function renderStoreResults(data) {
     const statusEl = $("#mapStatus");
     const listEl = $("#storeList") || $("#mapStoreList");
-    const lat = Number(data?.lat);
-    const lon = Number(data?.lon);
+    const lat = data?.lat != null ? Number(data.lat) : NaN;
+    const lon = data?.lon != null ? Number(data.lon) : NaN;
+    const hasCoords = !Number.isNaN(lat) && !Number.isNaN(lon);
     const stores = Array.isArray(data?.stores) ? data.stores : [];
     const gmapsUrl =
       data?.google_maps_url ||
-      (!Number.isNaN(lat) && !Number.isNaN(lon)
-        ? `https://www.google.com/maps/search/Jan+Aushadhi+Kendra/@${lat},${lon},13z`
+      (hasCoords
+        ? `https://www.google.com/maps/search/Jan+Aushadhi+Kendra/@${lat.toFixed(6)},${lon.toFixed(6)},14z`
         : "https://www.google.com/maps/search/Jan+Aushadhi+Kendra+near+me");
 
-    if (typeof window.L !== "undefined" && !Number.isNaN(lat) && !Number.isNaN(lon)) {
-      const mapEl = $("#storeMap") || $("#map");
+    const headerGmapsLink = $("#mapGoogleLink");
+    if (headerGmapsLink) headerGmapsLink.href = gmapsUrl;
+
+    if (typeof window.L !== "undefined" && hasCoords) {
+      const mapEl = $("#storeMapCanvas") || $("#storeMap") || $("#map");
       if (mapEl) {
-        if (!state.storeMap) {
-          state.storeMap = window.L.map(mapEl).setView([lat, lon], 13);
+        if (!state.leafletMap) {
+          state.leafletMap = window.L.map(mapEl).setView([lat, lon], 13);
           window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
             attribution: "&copy; OpenStreetMap contributors",
-          }).addTo(state.storeMap);
+          }).addTo(state.leafletMap);
         } else {
-          state.storeMap.setView([lat, lon], 13);
+          state.leafletMap.setView([lat, lon], 13);
         }
-        if (state.storeLayer) {
-          state.storeLayer.clearLayers();
+        if (state.leafletLayer) {
+          state.leafletLayer.clearLayers();
         } else {
-          state.storeLayer = window.L.layerGroup().addTo(state.storeMap);
+          state.leafletLayer = window.L.layerGroup().addTo(state.leafletMap);
         }
         window.L.circleMarker([lat, lon], {
           radius: 7,
@@ -1932,54 +1936,69 @@ function renderStoreResults(data) {
           fillOpacity: 0.9,
         })
           .bindPopup("Search location")
-          .addTo(state.storeLayer);
+          .addTo(state.leafletLayer);
 
         stores.forEach((s) => {
           const sLat = Number(s.lat);
           const sLon = Number(s.lon);
           if (Number.isNaN(sLat) || Number.isNaN(sLon)) return;
           window.L.marker([sLat, sLon])
-            .bindPopup(`<strong>${escapeHtml(s.name || "Pharmacy")}</strong>`)
-            .addTo(state.storeLayer);
+            .bindPopup(`<strong>${esc(s.name || "Pharmacy")}</strong>${s.address ? `<br>${esc(s.address)}` : ""}`)
+            .addTo(state.leafletLayer);
         });
-        setTimeout(() => state.storeMap?.invalidateSize?.(), 150);
+        setTimeout(() => state.leafletMap?.invalidateSize?.(), 150);
       }
     }
 
     if (stores.length === 0) {
       setStatus(
         statusEl,
-        data?.reason || "Live map directory is busy right now. Use the Google Maps link below.",
+        data?.reason || "Live map directory is busy right now. Use Open in Google Maps above.",
         true,
       );
       if (listEl) {
         listEl.innerHTML = `
-          <div class="store-card fallback">
-            <h3>Open Google Maps for Jan Aushadhi Kendras</h3>
-            <p>Google Maps has the most complete directory of PMBJP Jan Aushadhi stores in India.</p>
-            <a class="btn primary" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">Open Google Maps</a>
-          </div>
+          <article class="store-item">
+            <div class="store-item__top">
+              <strong>Open Google Maps for Jan Aushadhi Kendras</strong>
+            </div>
+            <p class="store-item__addr">Google Maps has the most complete directory of PMBJP Jan Aushadhi stores in India.</p>
+            <div class="store-item__actions">
+              <a class="btn btn-primary btn-sm" href="${esc(gmapsUrl)}" target="_blank" rel="noopener noreferrer">Open Google Maps</a>
+            </div>
+          </article>
         `;
       }
       return;
     }
 
-    setStatus(statusEl, `Found ${stores.length} nearby store${stores.length === 1 ? "" : "s"}.`);
+    const locSuffix = data?.location_label ? ` near ${data.location_label}` : "";
+    setStatus(statusEl, `Found ${stores.length} nearby store${stores.length === 1 ? "" : "s"}${locSuffix}.`);
     if (listEl) {
       listEl.innerHTML = stores
         .map((s) => {
-          const dist = s.distance_km != null ? `${Number(s.distance_km).toFixed(1)} km away` : "";
+          const dist = s.distance_km != null ? `${Number(s.distance_km).toFixed(1)} km` : "";
+          const sLat = Number(s.lat);
+          const sLon = Number(s.lon);
           const dirUrl =
-            !Number.isNaN(Number(s.lat)) && !Number.isNaN(Number(s.lon))
-              ? `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`
-              : gmapsUrl;
+            s.directions_url ||
+            (!Number.isNaN(sLat) && !Number.isNaN(sLon)
+              ? `https://www.google.com/maps/dir/?api=1&destination=${sLat},${sLon}`
+              : gmapsUrl);
+          const pmbjpClass = s.is_jan_aushadhi ? " store-item--pmbjp" : "";
+          const badge = s.category || (s.is_jan_aushadhi ? "Jan Aushadhi / Generic Store" : "Pharmacy / Medical Store");
           return `
-            <div class="store-card">
-              <h3>${escapeHtml(s.name || "Pharmacy")}</h3>
-              ${s.address ? `<p>${escapeHtml(s.address)}</p>` : ""}
-              ${dist ? `<p class="muted">${dist}</p>` : ""}
-              <a href="${dirUrl}" target="_blank" rel="noopener noreferrer">Directions</a>
-            </div>
+            <article class="store-item${pmbjpClass}">
+              <div class="store-item__top">
+                <strong>${esc(s.name || "Pharmacy")}</strong>
+                ${dist ? `<span class="store-item__dist">${esc(dist)}</span>` : ""}
+              </div>
+              <span class="store-item__badge">${esc(badge)}</span>
+              ${s.address ? `<p class="store-item__addr">${esc(s.address)}</p>` : ""}
+              <div class="store-item__actions">
+                <a class="btn btn-secondary btn-sm" href="${esc(dirUrl)}" target="_blank" rel="noopener noreferrer">Directions</a>
+              </div>
+            </article>
           `;
         })
         .join("");
@@ -2009,6 +2028,8 @@ function renderStoreResults(data) {
 
     // 1. Try Overpass directly from the browser (avoids Render IPv6/network blocks)
     for (const endpoint of endpoints) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
       try {
         const res = await fetch(endpoint, {
           method: "POST",
@@ -2017,13 +2038,14 @@ function renderStoreResults(data) {
             Accept: "application/json",
           },
           body: new URLSearchParams({ data: overpassQuery }),
+          signal: controller.signal,
         });
         if (!res.ok) continue;
 
         const raw = await res.text();
         if (!raw.trim()) continue;
         const json = JSON.parse(raw);
-        const elements = Array.isArray(json.elements) ? json.elements : [];
+        const elements = Array.isArray(json?.elements) ? json.elements : [];
 
         const seen = new Set();
         const stores = [];
@@ -2083,6 +2105,8 @@ function renderStoreResults(data) {
         return;
       } catch {
         // Try next Overpass mirror
+      } finally {
+        clearTimeout(timer);
       }
     }
 
@@ -2091,10 +2115,18 @@ function renderStoreResults(data) {
       const res = await fetch(
         `/api/stores/nearby?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&radius=${radiusM}`,
       );
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       renderStoreResults(data);
     } catch {
-      setStatus(statusEl, "Could not load store map. Use Open in Google Maps above.", true);
+      renderStoreResults({
+        lat: Number(lat),
+        lon: Number(lon),
+        stores: [],
+        fallback: true,
+        reason: "Could not load live store directory. Use Open in Google Maps above.",
+        google_maps_url: gmapsUrl,
+      });
     }
   }
 
@@ -2105,9 +2137,12 @@ function renderStoreResults(data) {
       setStatus(statusEl, "Enter a city, area, or PIN code first.", true);
       return;
     }
+    const gmapsFallbackUrl = `https://www.google.com/maps/search/Jan+Aushadhi+Kendra+near+${encodeURIComponent(q)}`;
     setStatus(statusEl, `Searching near “${q}”…`);
 
     // 1. Geocode directly from the browser via OpenStreetMap Nominatim
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
     try {
       const url =
         `https://nominatim.openstreetmap.org/search?` +
@@ -2119,9 +2154,10 @@ function renderStoreResults(data) {
         });
       const res = await fetch(url, {
         headers: { Accept: "application/json" },
+        signal: controller.signal,
       });
       if (res.ok) {
-        const rows = await res.json();
+        const rows = await res.json().catch(() => null);
         if (Array.isArray(rows) && rows.length > 0) {
           const lat = Number(rows[0].lat);
           const lon = Number(rows[0].lon);
@@ -2130,20 +2166,39 @@ function renderStoreResults(data) {
             return;
           }
         }
-        setStatus(statusEl, `Could not find “${q}” in India. Try a city name or 6-digit PIN code.`, true);
-        return;
+        if (Array.isArray(rows)) {
+          renderStoreResults({
+            lat: null,
+            lon: null,
+            stores: [],
+            fallback: true,
+            reason: `Could not find “${q}” in India. Try a city name or 6-digit PIN code.`,
+            google_maps_url: gmapsFallbackUrl,
+          });
+          return;
+        }
       }
     } catch {
-      // Fall back to backend if Nominatim is unreachable
+      // Fall back to backend if Nominatim is unreachable or returned non-JSON
+    } finally {
+      clearTimeout(timer);
     }
 
     // 2. Fallback to backend search
     try {
       const res = await fetch(`/api/stores/search?q=${encodeURIComponent(q)}&radius=8000`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       renderStoreResults(data);
     } catch {
-      setStatus(statusEl, "Could not search that area. Use Open in Google Maps above.", true);
+      renderStoreResults({
+        lat: null,
+        lon: null,
+        stores: [],
+        fallback: true,
+        reason: "Could not search that area right now. Use Open in Google Maps above.",
+        google_maps_url: gmapsFallbackUrl,
+      });
     }
   }
 
