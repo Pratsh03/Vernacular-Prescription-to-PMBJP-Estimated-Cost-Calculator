@@ -2014,22 +2014,23 @@
     setStatus(statusEl, "Searching for nearby Jan Aushadhi Kendras and pharmacies…");
 
     const overpassQuery =
-      `[out:json][timeout:10];(` +
+      `[out:json][timeout:15];(` +
       `node["amenity"="pharmacy"](around:${radiusM},${lat},${lon});` +
       `way["amenity"="pharmacy"](around:${radiusM},${lat},${lon});` +
       `node["shop"="chemist"](around:${radiusM},${lat},${lon});` +
-      `node["name"~"jan aushadhi|janaushadhi|pmbjp|generic",i](around:${radiusM},${lat},${lon});` +
       `);out center 50;`;
 
     const endpoints = [
       "https://overpass-api.de/api/interpreter",
+      "https://overpass.private.coffee/api/interpreter",
+      "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
       "https://overpass.kumi.systems/api/interpreter",
     ];
 
     // 1. Try Overpass directly from the browser (avoids Render IPv6/network blocks)
     for (const endpoint of endpoints) {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 10000);
+      const timer = setTimeout(() => controller.abort(), 15000);
       try {
         const res = await fetch(endpoint, {
           method: "POST",
@@ -2110,7 +2111,65 @@
       }
     }
 
-    // 2. Fallback to your backend endpoint if browser Overpass is unreachable
+    // 2. Fallback to Nominatim bounded search if all Overpass mirrors are busy
+    try {
+      const delta = 0.06;
+      const viewbox = `${(Number(lon) - delta).toFixed(4)},${(Number(lat) + delta).toFixed(4)},${(Number(lon) + delta).toFixed(4)},${(Number(lat) - delta).toFixed(4)}`;
+      const nomUrl =
+        `https://nominatim.openstreetmap.org/search?` +
+        new URLSearchParams({
+          q: "pharmacy",
+          format: "json",
+          countrycodes: "in",
+          bounded: "1",
+          viewbox,
+          limit: "20",
+        });
+      const res = await fetch(nomUrl, { headers: { Accept: "application/json" } });
+      if (res.ok) {
+        const rows = await res.json().catch(() => null);
+        if (Array.isArray(rows) && rows.length > 0) {
+          const stores = rows
+            .map((r) => {
+              const sLat = Number(r.lat);
+              const sLon = Number(r.lon);
+              if (Number.isNaN(sLat) || Number.isNaN(sLon)) return null;
+              const rawName = String(r.name || r.display_name?.split(",")[0] || "Pharmacy").trim();
+              const isJanAushadhi = janAushadhiRe.test(String(r.display_name || rawName));
+              return {
+                name: rawName,
+                lat: sLat,
+                lon: sLon,
+                distance_km: haversineKm(Number(lat), Number(lon), sLat, sLon),
+                address: String(r.display_name || "Address not listed on OpenStreetMap"),
+                is_jan_aushadhi: isJanAushadhi,
+                category: isJanAushadhi ? "Jan Aushadhi / Generic Store" : "Pharmacy / Medical Store",
+                directions_url: `https://www.google.com/maps/dir/?api=1&destination=${sLat.toFixed(6)},${sLon.toFixed(6)}`,
+              };
+            })
+            .filter(Boolean)
+            .sort(
+              (a, b) =>
+                (a.is_jan_aushadhi ? 0 : 1) - (b.is_jan_aushadhi ? 0 : 1) ||
+                a.distance_km - b.distance_km,
+            );
+          if (stores.length > 0) {
+            renderStoreResults({
+              lat: Number(lat),
+              lon: Number(lon),
+              stores: stores.slice(0, 25),
+              fallback: false,
+              google_maps_url: gmapsUrl,
+            });
+            return;
+          }
+        }
+      }
+    } catch {
+      // Fall back to backend endpoint
+    }
+
+    // 3. Fallback to your backend endpoint if browser Overpass & Nominatim are unreachable
     try {
       const res = await fetch(
         `/api/stores/nearby?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&radius=${radiusM}`,
